@@ -4130,19 +4130,40 @@ const RUTAS = [];
 const TT = (n, w, p0, p1, l0, l1, f0, f1, o = {}) => ({ t: TW(n, w), p0, p1, l0, l1, f0, f1, ...o });
 const OR = (n, w, c, a0, a1, r0, r1, h0, h1, l0, l1, f0, f1, o = {}) => ({ t: TW(n, w), orb: { c, a0, a1, r0, r1, h0, h1 }, p0: [0, 0, 0], l0, l1, f0, f1, ...o });
 const PIE = k => () => k.g.position.toArray();
+// TABLA DE PLANOS «LLEGA» (dueño, 29-nov-2026): por cada cosa que se nombra, llegada rápida + zoom, y mientras se habla
+// de eso la cámara se aleja o lo rodea. LL(frase, palabra, centro, { a0→a1 ángulo, r0→r1 radio, h0→h1 alto, fz→f1 FOV }).
+const LL = (n, w, c, o) => ({ t: TW(n, w), beat: true, c, ...o });
+const PINZA_W = () => PINZA.getWorldPosition(new THREE.Vector3()).toArray();
 const TOMASV = [
-  // 0–5,7 s: arranque en la calle → la montaña abre la boca (una sola toma larga, empuje fuerte)
-  TT("open", 0, [2.2, 1.5, 44], [.8, 2.2, 22], BOCAM([0, 10, 0]), BOCAM([0, 2, 0]), 58, 46),
-  // aéreo que baja sobre el pueblo hasta la cara; se inclina y muerde (cost)
-  TT("rule", 0, [34, 44, 90], [10, 20, 20], CARAM([0, -6, 0]), CARAM([0, -16, 0]), 56, 50),
-  TT("cost", 0, [5, 9, -28], [3.5, 4, -40], CARAM([0, -16, 0]), BOCAM(), 62, 52),
-  // la plaza con los collares → Pell (barrido)
-  OR("smile", 0, [0, 0, -47], .55, -.35, 10, 8, 2.8, 2.3, [0, 1.6, -47], [0, 1.6, -47], 56, 50),
-  OR("pell", 0, PIE(PAPA), .7, .05, 5.2, 3.4, 2.1, 1.9, HD2("PELL", -.35), HD2("PELL", -.2), 54, 48, { tr: "barrido" }),
-  // la calle: Ollie → Pell con la pinza → la bolsa → «never»
-  OR("ollie", 0, PIE(TIB), .75, .1, 5.5, 3.4, 1.8, 1.5, () => add(headW(TIB).toArray(), [-.6, -.3, 0]), HD2("TIB", -.25), 56, 48),
-  TT("pliers", 0, [4.4, 2.4, 12.5], [2.6, 1.9, 16.4], HD2("PELL", -.4), HD2("TIB", -.3), 58, 50, { tr: "barrido", dir: -1 }),
-    OR("bag", 0, PIE(ME), 1.35, 2, 3.8, 3, 1.8, 1.6, HD2("ME", -.5), () => add(BOLSA_W(), [0, .3, 0]), 54, 48, { tr: "barrido" }),
+  // «The MOUNTAIN opened its mouth» — desde la calle, vuelo rápido hacia la boca y se aleja
+  // (A = rodea con radio fijo y FOV +7°; B = se aleja 1,5× con FOV fijo; se alternan; sw = lado de llegada, alternado)
+  LL("open", 0, BOCAM(), { a0: .04, a1: -.01, r0: 150, r1: 200, h0: -36, h1: -36, fz: 36, f1: 36, ll: .5, de: [2.5, 1.7, 44], fd: 62 }),   // B
+  // «my BROTHER'S last tooth» — Ollie de frente, zoom a la cara y lo rodea
+  LL("open", 9, () => add(headW(TIB).toArray(), [-.65, -.45, 0]), { a0: Math.PI + .1, a1: Math.PI - .3, r0: 4, h0: 1.3, h1: 1.5, fz: 40, f1: 47, sw: -.5 }),   // A
+  // «In GUMRIDGE» — cae desde lo alto sobre el pueblo y se aleja
+  LL("rule", 1, [0, 0, -10], { arco: 34, a0: .5, a1: .3, r0: 44, r1: 64, h0: 28, h1: 36, fz: 46, f1: 46, sw: .4 }),   // B
+  // «one BABY tooth» — la gente de la plaza con sus collares, la rodea
+  LL("rule", 8, [0, 1.6, -47], { a0: Math.PI + .35, a1: Math.PI - .4, r0: 6.5, h0: .6, h1: 1, fz: 44, f1: 51, sw: -.5 }),   // A
+  // «FORGET, and it leans down» — la cara gigante, se aleja mientras se inclina
+  LL("cost", 0, CARAM([0, -20, 0]), { a0: .04, a1: -.04, r0: 112, r1: 165, h0: -40, h1: -50, fz: 40, f1: 40, sw: .3 }),   // B
+  // «our TEETH on strings» — zoom a los collares y los rodea
+  LL("smile", 4, () => add(headW(VECINOS[1]).toArray(), [0, -.7, 0]), { a0: Math.PI + .3, a1: Math.PI - .45, r0: 2.3, h0: .3, h1: .5, fz: 40, f1: 47, sw: -.4 }),   // A
+  // «NOBODY smiles» — se aleja de la gente triste
+  LL("smile", 8, [0, 1.6, -47], { a0: Math.PI + .3, a1: Math.PI + .05, r0: 6.5, r1: 9, h0: 1.6, h1: 2.2, fz: 46, f1: 46, sw: .35, kr: 1.8 }),   // B
+  // «DR. Pell collects the teeth» — llega a la cara de Pell y lo rodea
+  LL("pell", 0, HD2("PELL", -.35), { a0: .4, a1: -.45, r0: 2.7, h0: 0, h1: .3, fz: 40, f1: 47, sw: .5 }),   // A
+  // «the only one who SMILES» — zoom a la sonrisa y se aleja
+  LL("pell", 9, HD2("PELL", -.3), { a0: -.2, a1: .05, r0: 2, r1: 3, h0: .05, h1: .2, fz: 38, f1: 38, sw: -.45 }),   // B
+  // «my brother OLLIE» — Ollie en la calle, lo rodea
+  LL("ollie", 2, HD2("TIB", -.35), { a0: .95, a1: .2, r0: 2.7, h0: .05, h1: .3, fz: 40, f1: 47, sw: -.4 }),   // A
+  // «one TOOTH left» — zoom a la boca de Ollie y se aleja
+  LL("ollie", 5, HD2("TIB", -.15), { a0: .5, a1: .7, r0: 2, r1: 3, h0: .1, h1: .25, fz: 36, f1: 36, sw: .4 }),   // B
+  // «PELL came for it» — Pell llega por la calle, lo rodea
+  LL("pliers", 1, HD2("PELL", -.35), { a0: .35, a1: -.45, r0: 2.7, h0: .05, h1: .3, fz: 40, f1: 47, sw: -.5 }),   // A
+  // «with PLIERS» — zoom a la pinza y se aleja
+  LL("pliers", 7, () => PINZA_W(), { a0: .9, a1: .7, r0: 3.2, r1: 4.2, h0: 1.5, h1: 1.7, fz: 42, f1: 42, sw: .45 }),   // B
+  // «his BAG» — zoom a la bolsa en la mano de Toby y la rodea
+  LL("bag", 3, () => add(headW(ME).toArray(), [0, -1, 0]), { a0: 2, a1: 2.35, r0: 3.5, h0: 1.7, h1: 1.9, fz: 44, f1: 51, sw: -.4 }),   // A
   // el oro y el hambre
   TT("gold", 0, [2, 12, -24], [1.2, 5, -42], BOCAM([0, -6, 0]), [2, 1.6, -58], 60, 54),
   TT("hungry", 0, [0, 22, -46], [0, 31, -80], CARAM(), CARAM([0, 8, 0]), 54, 44),
@@ -4175,7 +4196,7 @@ let ENV_OK = false;
 window.MAPA = () => RECTS.map(R => [R.x, R.z, R.w, R.d, R.ry || 0]);
 function setScene(t) {
   t_ = t; POST = { flash: 0, sepia: 0 };
-  if (!ENV_OK) { Object.assign(ENV, ENV_HOLLOW); ENV.dia = { ...ENV.dia, exp: 1.95, hemi: 1.75, grade: ["#ffa850", .17] }; ENV_OK = true }   // luz como Volze (medida: brillo .49, negros 2 %, calidez .12)
+  if (!ENV_OK) { Object.assign(ENV, ENV_HOLLOW); ENV.dia = { ...ENV.dia, exp: 1.95, hemi: 1.75, grade: ["#ffa850", .17] }; if (typeof M_CHARCO !== "undefined") { M_CHARCO.color.set("#8fb2d4"); M_CHARCO.envMap = null; M_CHARCO.metalness = .15; M_CHARCO.roughness = .12; M_CHARCO.needsUpdate = true } ENV_OK = true }   // luz como Volze (medida: brillo .49, negros 2 %, calidez .12)
   const L = lineAt(t), N = ORDEN[L], lt = t - s(L), len = (S[L + 1] ?? DUR) - s(L), k = P(lt, 0, len), dW = kk => wt(L, kk) - s(L);
   mundoReset(); utileriaReset(); lejosReset(); TEJEDORA.ocultar(); if (typeof sallowR !== "undefined") sallowR.ocultar(); TEMBLOR = 0;
   ALL.forEach(c => { c.g.visible = false; pose(c, t, {}); quieto(c, t); setFace(c, "neutral") });
@@ -4219,7 +4240,7 @@ function setScene(t) {
 // cuadro y avisa si la cámara entra en la huella de una casa (alto supuesto 16 m, campanario 24) o queda bajo el piso.
 const dentroRect = (R, x, z, m = .5) => { const c = Math.cos(-(R.ry || 0)), s = Math.sin(-(R.ry || 0)), dx = x - R.x, dz = z - R.z, lx = dx * c - dz * s, lz = dx * s + dz * c; return Math.abs(lx) < R.w / 2 + m && Math.abs(lz) < R.d / 2 + m };
 window.CHEQUEO = () => { const TS = tomasV(), malas = [];
-  TS.forEach((T, i) => { const pasos = Math.max(12, Math.round((T.b - T.a) * 30)); let peor = null;
+  TS.forEach((T, i) => { const pasos = Math.max(12, Math.round((T.b - T.a) * 90)); let peor = null;
     for (let j = 0; j <= pasos; j++) { const u = j / pasos, t = Math.min(DUR - .01, T.a + u * (T.b - T.a)); setScene(t); const p = camV(T, u).p;
       const piso = PISO(p.x, p.z); if (p.y < piso + .3) { peor = peor || { u: +u.toFixed(2), que: "bajo el piso", p: p.toArray().map(v => +v.toFixed(1)) }; continue }
       const gente = ALL.find(k => k.g.visible && Math.hypot(k.g.position.x - p.x, k.g.position.z - p.z) < .75 && p.y < k.g.position.y + 2.4); if (gente) { peor = peor || { u: +u.toFixed(2), que: "adentro de un personaje", p: p.toArray().map(v => +v.toFixed(1)) }; continue }
@@ -4227,6 +4248,7 @@ window.CHEQUEO = () => { const TS = tomasV(), malas = [];
     if (peor) malas.push({ toma: i, frase: ORDEN[lineAt(T.a + .01)], ...peor }) });
   return malas };
 if (QS.has("chequeo")) window.MAPA = () => window.CHEQUEO();
+if (QS.has("pos")) window.MAPA = () => { setScene(1); return { boca: MONTE.bocaW(), cara: MONTE.caraW(), labio: MONTE.labioW(0) } };
 
 //@@TEXTURAS
 function gableUV(geo, Wd, rh) { const uv = geo.attributes.uv, p = geo.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, (p.getX(i) + Wd / 2) / Wd, p.getY(i) / rh); return geo }

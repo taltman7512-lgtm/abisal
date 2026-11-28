@@ -138,3 +138,22 @@ Hollowmere con el clima "dia" y la montaña nueva (`partes/_montana_tej.js`). Gi
 mountain opened its mouth.»
 Subido público: https://youtube.com/shorts/V9Bcx_subMk — **medir a las 48 h** (se quedaron ≥ 75 %, promedio visto ≥ 70 %).
 Lección: con la montaña inclinada la boca no abre (la mandíbula se apoya en el piso): los planos del labio van sin inclinar.
+
+## «Nobody Wears Red | Roblox Story» (pueblo gris de día, 29-nov-2026), en `videos/rana/`
+Puddlewick: una rana más grande que la iglesia vive en el estanque al norte; su lengua se lleva todo lo rojo (hace 40 años,
+el granero rojo de Mr. Pike, con él adentro). La regla se ve sin cartel: todo pintado de gris (hasta las frutillas, «they
+taste grey too»), mamá revisa a los chicos en la puerta («Not red? Not red.»), el buzo naranja de Toby «lo revisa dos
+veces». Mrs. Pike sigue poniendo el plato de su marido. Mia (6) agarra un globo rojo; la lengua la levanta; mamá le pega
+con la escoba y la lengua ni la nota (pista: la rana no la ve); Toby se cuelga de Mia y la lengua los mete en la boca:
+adentro, todo lo rojo que se llevó y Mr. Pike vivo comiendo una manzana. Giro: la rana solo ve el rojo; «it just wanted to
+see someone». Salen con manzanas, pintan el pueblo de rojo, el plato de Mrs. Pike se usa; loop: «that's why, today, it
+lifted its head out of the pond». 22 frases, 253 palabras, 54 s, 259 palabras por minuto. Primer video entero con la
+cámara «llega» con pasadas (36 planos, sin cortes salvo la entrada a la cueva y la salida por la boca).
+Construido con tres agentes (rana + cueva, pueblo gris/rojo, elenco) sobre copias en `_taller/` con `BRIEF.md`. Lecciones:
+- Con pasadas, más de ≈ 1 plano cada 1,4 s deja la mitad del video en viaje borroso: ≈ 1–2 planos por frase y pasadas de
+  0,55–1,4 s (≤ 50 % del plano).
+- Personajes a < 2 m uno del otro (mamá revisando a los chicos) tapan los primeros planos: separarlos ≥ 2,5 m y filmar
+  de 3/4 con la cámara a 1 m sobre la cabeza.
+- En una pasada que arranca en la frase anterior, el sujeto todavía no está en su lugar: la llegada apunta a la posición
+  que tendrá en la palabra (`T.cIni`, `T.relIni` en `prepPoses`).
+- Lo que se nombra y se mueve (globo, punta de la lengua) no se filma a < 6 m: llena la pantalla.

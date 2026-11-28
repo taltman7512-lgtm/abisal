@@ -4396,19 +4396,40 @@ const RUTAS = [];
 const TT = (n, w, p0, p1, l0, l1, f0, f1, o = {}) => ({ t: TW(n, w), p0, p1, l0, l1, f0, f1, ...o });
 const OR = (n, w, c, a0, a1, r0, r1, h0, h1, l0, l1, f0, f1, o = {}) => ({ t: TW(n, w), orb: { c, a0, a1, r0, r1, h0, h1 }, p0: [0, 0, 0], l0, l1, f0, f1, ...o });
 const PIE = k => () => k.g.position.toArray();
+// TABLA DE PLANOS «LLEGA» (dueño, 29-nov-2026): por cada cosa que se nombra, llegada rápida + zoom, y mientras se habla
+// de eso la cámara se aleja o lo rodea. LL(frase, palabra, centro, { a0→a1 ángulo, r0→r1 radio, h0→h1 alto, fz→f1 FOV }).
+const LL = (n, w, c, o) => ({ t: TW(n, w), beat: true, c, ...o });
+const PINZA_W = () => PINZA.getWorldPosition(new THREE.Vector3()).toArray();
 const TOMASV = [
-  // 0–5,7 s: arranque en la calle → la montaña abre la boca (una sola toma larga, empuje fuerte)
-  TT("open", 0, [2.2, 1.5, 44], [.8, 2.2, 22], BOCAM([0, 10, 0]), BOCAM([0, 2, 0]), 58, 46),
-  // aéreo que baja sobre el pueblo hasta la cara; se inclina y muerde (cost)
-  TT("rule", 0, [34, 44, 90], [10, 20, 20], CARAM([0, -6, 0]), CARAM([0, -16, 0]), 56, 50),
-  TT("cost", 0, [5, 9, -28], [3.5, 4, -40], CARAM([0, -16, 0]), BOCAM(), 62, 52),
-  // la plaza con los collares → Pell (barrido)
-  OR("smile", 0, [0, 0, -47], .55, -.35, 10, 8, 2.8, 2.3, [0, 1.6, -47], [0, 1.6, -47], 56, 50),
-  OR("pell", 0, PIE(PAPA), .7, .05, 5.2, 3.4, 2.1, 1.9, HD2("PELL", -.35), HD2("PELL", -.2), 54, 48, { tr: "barrido" }),
-  // la calle: Ollie → Pell con la pinza → la bolsa → «never»
-  OR("ollie", 0, PIE(TIB), .75, .1, 5.5, 3.4, 1.8, 1.5, () => add(headW(TIB).toArray(), [-.6, -.3, 0]), HD2("TIB", -.25), 56, 48),
-  TT("pliers", 0, [4.4, 2.4, 12.5], [2.6, 1.9, 16.4], HD2("PELL", -.4), HD2("TIB", -.3), 58, 50, { tr: "barrido", dir: -1 }),
-    OR("bag", 0, PIE(ME), 1.35, 2, 3.8, 3, 1.8, 1.6, HD2("ME", -.5), () => add(BOLSA_W(), [0, .3, 0]), 54, 48, { tr: "barrido" }),
+  // «The MOUNTAIN opened its mouth» — desde la calle, vuelo rápido hacia la boca y se aleja
+  // (A = rodea con radio fijo y FOV +7°; B = se aleja 1,5× con FOV fijo; se alternan; sw = lado de llegada, alternado)
+  LL("open", 0, BOCAM(), { a0: .04, a1: -.01, r0: 150, r1: 200, h0: -36, h1: -36, fz: 36, f1: 36, ll: .5, de: [2.5, 1.7, 44], fd: 62 }),   // B
+  // «my BROTHER'S last tooth» — Ollie de frente, zoom a la cara y lo rodea
+  LL("open", 9, () => add(headW(TIB).toArray(), [-.65, -.45, 0]), { a0: Math.PI + .1, a1: Math.PI - .3, r0: 4, h0: 1.3, h1: 1.5, fz: 40, f1: 47, sw: -.5 }),   // A
+  // «In GUMRIDGE» — cae desde lo alto sobre el pueblo y se aleja
+  LL("rule", 1, [0, 0, -10], { arco: 34, a0: .5, a1: .3, r0: 44, r1: 64, h0: 28, h1: 36, fz: 46, f1: 46, sw: .4 }),   // B
+  // «one BABY tooth» — la gente de la plaza con sus collares, la rodea
+  LL("rule", 8, [0, 1.6, -47], { a0: Math.PI + .35, a1: Math.PI - .4, r0: 6.5, h0: .6, h1: 1, fz: 44, f1: 51, sw: -.5 }),   // A
+  // «FORGET, and it leans down» — la cara gigante, se aleja mientras se inclina
+  LL("cost", 0, CARAM([0, -20, 0]), { a0: .04, a1: -.04, r0: 112, r1: 165, h0: -40, h1: -50, fz: 40, f1: 40, sw: .3 }),   // B
+  // «our TEETH on strings» — zoom a los collares y los rodea
+  LL("smile", 4, () => add(headW(VECINOS[1]).toArray(), [0, -.7, 0]), { a0: Math.PI + .3, a1: Math.PI - .45, r0: 2.3, h0: .3, h1: .5, fz: 40, f1: 47, sw: -.4 }),   // A
+  // «NOBODY smiles» — se aleja de la gente triste
+  LL("smile", 8, [0, 1.6, -47], { a0: Math.PI + .3, a1: Math.PI + .05, r0: 6.5, r1: 9, h0: 1.6, h1: 2.2, fz: 46, f1: 46, sw: .35, kr: 1.8 }),   // B
+  // «DR. Pell collects the teeth» — llega a la cara de Pell y lo rodea
+  LL("pell", 0, HD2("PELL", -.35), { a0: .4, a1: -.45, r0: 2.7, h0: 0, h1: .3, fz: 40, f1: 47, sw: .5 }),   // A
+  // «the only one who SMILES» — zoom a la sonrisa y se aleja
+  LL("pell", 9, HD2("PELL", -.3), { a0: -.2, a1: .05, r0: 2, r1: 3, h0: .05, h1: .2, fz: 38, f1: 38, sw: -.45 }),   // B
+  // «my brother OLLIE» — Ollie en la calle, lo rodea
+  LL("ollie", 2, HD2("TIB", -.35), { a0: .95, a1: .2, r0: 2.7, h0: .05, h1: .3, fz: 40, f1: 47, sw: -.4 }),   // A
+  // «one TOOTH left» — zoom a la boca de Ollie y se aleja
+  LL("ollie", 5, HD2("TIB", -.15), { a0: .5, a1: .7, r0: 2, r1: 3, h0: .1, h1: .25, fz: 36, f1: 36, sw: .4 }),   // B
+  // «PELL came for it» — Pell llega por la calle, lo rodea
+  LL("pliers", 1, HD2("PELL", -.35), { a0: .35, a1: -.45, r0: 2.7, h0: .05, h1: .3, fz: 40, f1: 47, sw: -.5 }),   // A
+  // «with PLIERS» — zoom a la pinza y se aleja
+  LL("pliers", 7, () => PINZA_W(), { a0: .9, a1: .7, r0: 3.2, r1: 4.2, h0: 1.5, h1: 1.7, fz: 42, f1: 42, sw: .45 }),   // B
+  // «his BAG» — zoom a la bolsa en la mano de Toby y la rodea
+  LL("bag", 3, () => add(headW(ME).toArray(), [0, -1, 0]), { a0: 2, a1: 2.35, r0: 3.5, h0: 1.7, h1: 1.9, fz: 44, f1: 51, sw: -.4 }),   // A
   // el oro y el hambre
   TT("gold", 0, [2, 12, -24], [1.2, 5, -42], BOCAM([0, -6, 0]), [2, 1.6, -58], 60, 54),
   TT("hungry", 0, [0, 22, -46], [0, 31, -80], CARAM(), CARAM([0, 8, 0]), 54, 44),
@@ -4493,22 +4514,46 @@ if (typeof RUTAS !== "undefined") window.SUBF = t => { const RS = rutasPrep(); f
 // con perfil de velocidad en campana suave (0,75 al empezar → 1,3 en el medio → 0,75 al terminar; nunca se para), ≈ 40 % del
 // ancho por segundo, empuje hacia adelante, tomas de ≈ 3–5 s. Entre tomas del mismo lugar: barrido de 0,2 s; si cambia el
 // lugar, corte. La escena define `TOMASV = [{ t: () => s, p0, p1, l0, l1, f0, f1, tr }]` (p/l pueden ser funciones).
-const camV = (T, u) => { const e = (.75 * u + .55 * (1 - Math.cos(Math.PI * u)) / Math.PI) / (.75 + 1.1 / Math.PI);
+// TOMA «LLEGA» (dueño, 29-nov-2026): llegada rápida y frenada (≈ 0,4 s) que termina con zoom sobre lo que se nombra,
+// y después, mientras se habla de eso, se aleja o lo rodea despacio. `{ beat, c, a0, a1, r0, r1, h0, h1, lo, fz, f1, ll, de, fd }`.
+// Ajustes de Fable: llegada 0,28–0,5 s según el largo (≤ 25 % del plano), rebote a 0,95·r que se acomoda en 0,18 s,
+// entrada desde 2,2·r, lado alternado (sw), y en la fase de habla «alejar» O «rodear» (el tamaño cambia ≤ 1,6×).
+// SIN CORTES (dueño, 29-nov-2026: «sacá todos los cortes, que sea todo transiciones»): cada llegada sale de donde terminó la
+// toma anterior (POSES, precalculadas) y vuela hasta el sujeto nuevo; si es lejos tarda más (≤ 0,85 s) y sube en arco sobre los techos.
+let POSES = null, PREP = false;
+function prepPoses() { const TS = tomasV(); PREP = true; POSES = [];
+  TS.forEach((T, i) => { const prev = TS[i - 1];
+    if (prev && T.beat && !T.de) { setScene(T.a + .002); const ini = camB({ ...T, lld: 1e-6 }, 1e-5).p; setScene(prev.b - .002); const d = camV(prev, 1).p.distanceTo(ini);
+      T.dist = d; T.latigo = d < 8; T.lld = T.latigo ? .32 : Math.min(2.6, Math.max(.7, .7 + d / 75));   // Fable: 10 m → 0,83 s, 60 m → 1,5 s, 150 m → 2,6 s
+      T.a = Math.max(prev.a + .7, T.a - (T.latigo ? .15 : .75 * T.lld)); prev.b = T.a; T.lld = Math.min(T.lld, (T.b - T.a) * .75) }
+    else if (T.beat) T.lld = Math.min(.5, Math.max(.28, .28 + .1 * (T.b - T.a - 1.2)), (T.b - T.a) * .25);
+    if (prev) { setScene(prev.b - .002); POSES[i - 1] = camV(prev, 1) } });
+  const U = TS[TS.length - 1]; setScene(U.b - .002); POSES[TS.length - 1] = camV(U, 1);
+  PREP = false }
+const camB = (T, u) => { const D = T.b - T.a, tt = u * D, ll = T.lld ?? T.ll ?? .4, C = V_(...val(T.c, u)), L = C.clone().add(V_(...(T.lo ?? [0, 0, 0])));
+  const orb = (v, da = 0, kr = 1, dh = 0) => { const e = v * .6 + v * v * (3 - 2 * v) * .4, a = lerp(T.a0, T.a1 ?? T.a0, e) + da, r = lerp(T.r0, T.r1 ?? T.r0, e) * kr, h = lerp(T.h0, T.h1 ?? T.h0, e) + dh; return V_(C.x + Math.sin(a) * r, C.y + h, C.z + Math.cos(a) * r) };
+  if (tt >= ll) { const v = (tt - ll) / Math.max(.05, D - ll), s = Math.min(1, (tt - ll) / .18), k = .95 + .05 * s * s * (3 - 2 * s); return { p: orb(v, 0, k), l: L, f: lerp(T.fz ?? 40, T.f1 ?? 52, v * v * (3 - 2 * v)) - 1.6 * (1 - s) } }
+  const x = tt / ll, P1 = orb(0, 0, .95), VIAJE = !T.de && !T.latigo && POSES && POSES[T.i - 1], e = VIAJE ? .85 * (1 - Math.cos(Math.PI * Math.pow(x, .75))) / 2 + .15 * x : 1 - Math.pow(1 - x, 3.2);
+  const PV = !T.de && POSES && POSES[T.i - 1], P0 = T.de ? V_(...val(T.de, 0)) : PV ? PV.p.clone() : orb(0, T.sw ?? .45, T.kr ?? 2.2, T.dh ?? T.r0 * .3);
+  const mid = P0.clone().lerp(P1, .5).add(V_(0, T.arco ?? Math.min(18, Math.max(2, P0.distanceTo(P1) * .12)), 0)), p = P0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(P1.clone().multiplyScalar(e * e));
+  const L0 = T.del ? V_(...val(T.del, 0)) : PV ? PV.l.clone() : L.clone(), el = VIAJE ? (q => q * q * (3 - 2 * q))(Math.min(1, x / (ll < 1 ? .5 : .65))) : 1 - Math.pow(1 - Math.min(1, x * 1.5), 3);
+  return { p, l: L0.lerp(L, el), f: lerp(T.fd ?? (PV ? PV.f : (T.fz ?? 40) + 16), (T.fz ?? 40) - 1.6, e) } };
+const camV = (T, u) => { if (T.beat) return camB(T, u); const e = (.75 * u + .55 * (1 - Math.cos(Math.PI * u)) / Math.PI) / (.75 + 1.1 / Math.PI);
   const p0 = V_(...val(T.p0, u)), p1 = V_(...val(T.p1 ?? T.p0, u)), l0 = V_(...val(T.l0, u)), l1 = V_(...val(T.l1 ?? T.l0, u));
   let p; if (T.orb) { const O = T.orb, c = V_(...val(O.c, u)), a = lerp(O.a0, O.a1, e), r = lerp(O.r0, O.r1 ?? O.r0, e), h = lerp(O.h0, O.h1 ?? O.h0, e); p = V_(c.x + Math.sin(a) * r, c.y + h, c.z + Math.cos(a) * r) }   // órbita alrededor del sujeto
   else { const mid = p0.clone().lerp(p1, .5).add(V_(0, T.arco ?? 0, 0)); p = p0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(p1.clone().multiplyScalar(e * e)) }
   return { p, l: l0.lerp(l1, e), f: lerp(T.f0 ?? 55, T.f1 ?? T.f0 ?? 55, e) } };
 let TV_CACHE = null;
-const tomasV = () => TV_CACHE ||= TOMASV.map(T => ({ ...T, a: T.t() })).sort((x, y) => x.a - y.a).map((T, i, A) => ({ ...T, b: A[i + 1]?.a ?? DUR }));
-function camaraV(t) { const TS = tomasV(); let k = 0; TS.forEach((T, i) => { if (t >= T.a) k = i }); const T = TS[k], N = TS[k + 1];
+const tomasV = () => TV_CACHE ||= TOMASV.map(T => ({ ...T, a: T.t() })).sort((x, y) => x.a - y.a).map((T, i, A) => ({ ...T, i, b: A[i + 1]?.a ?? DUR }));
+function camaraV(t) { if (PREP) return; if (!POSES) { prepPoses(); setScene(t); return } const TS = tomasV(); let k = 0; TS.forEach((T, i) => { if (t >= T.a) k = i }); const T = TS[k], N = TS[k + 1];
   const u = cl((t - T.a) / Math.max(.05, T.b - T.a)), c = camV(T, u); let giro = 0; const BW = .22;
   if (N && N.tr === "barrido" && N.a - t < BW / 2) { const w = 1 - (N.a - t) / (BW / 2); giro = -(N.dir ?? 1) * w * w * 1.2 }
   if (T.tr === "barrido" && k > 0 && t - T.a < BW / 2) { const w = 1 - (t - T.a) / (BW / 2); giro = (T.dir ?? 1) * w * w * w * 1.2 }
   MA.lookAt(c.p, c.l, V_(0, 1, 0)); const quat = new THREE.Quaternion().setFromRotationMatrix(MA); if (giro) quat.premultiply(new THREE.Quaternion().setFromAxisAngle(V_(0, 1, 0), giro));
-  const n1 = Math.sin(t * 5.3) + Math.sin(t * 8.1 + 1.3) * .6, n2 = Math.sin(t * 4.7 + 2) + Math.sin(t * 9.3 + .7) * .6; quat.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(n2 * .0018, n1 * .0018, 0)));
+  const n1 = Math.sin(t * 5.3) + Math.sin(t * 8.1 + 1.3) * .6, n2 = Math.sin(t * 4.7 + 2) + Math.sin(t * 9.3 + .7) * .6; quat.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(n2 * (T.beat ? .0055 : .0018), n1 * (T.beat ? .0055 : .0018), 0)));
   if (TEMBLOR) { c.p.x += (Math.sin(t * 75) + Math.sin(t * 47 + 1) * .5) * TEMBLOR; c.p.y += Math.sin(t * 63 + 2) * TEMBLOR * 1.2 }
   window.CAM_L = c.l.toArray(); POST.tapa = null; cam.position.copy(c.p); cam.quaternion.copy(quat); if (cam.fov !== c.f) { cam.fov = c.f; cam.updateProjectionMatrix() } }
-if (typeof TOMASV !== "undefined") window.SUBF = t => { const TS = tomasV(); for (let i = 1; i < TS.length; i++) { const d = t - TS[i].a; if (Math.abs(d) < 1 / 60) return TS[i].tr === "barrido" ? 10 : 1; if (TS[i].tr === "barrido" && Math.abs(d) < .11) return 10 } return 5 };
+if (typeof TOMASV !== "undefined") window.SUBF = t => { const TS = tomasV(); for (let i = 0; i < TS.length; i++) if (TS[i].beat && (TS[i].de || TS[i].latigo) && t > TS[i].a - 1 / 60 && t < TS[i].a + (TS[i].lld ?? .42)) return 10; for (let i = 1; i < TS.length; i++) { const d = t - TS[i].a; if (Math.abs(d) < 1 / 60) return TS[i].tr === "barrido" ? 10 : 1; if (TS[i].tr === "barrido" && Math.abs(d) < .11) return 10 } return 5 };
 function camara(t) { if (typeof TOMASV !== "undefined") return camaraV(t); const RC_ = rutaCam(t);
   const mira = (p, l) => { MA.lookAt(p, l, V_(0, 1, 0)); return new THREE.Quaternion().setFromRotationMatrix(MA) };
   if (RC_) { window.CAM_L = RC_.l.toArray(); const pos = RC_.p, quat = mira(pos, RC_.l);
@@ -4532,6 +4577,7 @@ function camara(t) { if (typeof TOMASV !== "undefined") return camaraV(t); const
   quat.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(n2 * .0026, n1 * .0026, 0)));
   const sk = (T.s.shake || 0) * .35 + TEMBLOR; if (sk) { pos.x += (Math.sin(t * 75) + Math.sin(t * 47 + 1) * .5) * sk; pos.y += Math.sin(t * 63 + 2) * sk * 1.2 }
   cam.position.copy(pos); cam.quaternion.copy(quat); if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix() } }
+if (typeof TOMASV !== "undefined") window.SHUTF = t => { const TS = tomasV(); for (const T of TS) if (T.beat && !T.de && !T.latigo && t > T.a && t < T.a + (T.lld ?? 0)) return .3; return .45 };   // pasadas: obturador corto, se lee el mundo
 
 
 const QS = new URLSearchParams(location.search), VISTA = QS.get("vista") ? QS.get("vista").split(",").map(Number) : null;
@@ -4539,7 +4585,7 @@ let ENV_OK = false;
 window.MAPA = () => RECTS.map(R => [R.x, R.z, R.w, R.d, R.ry || 0]);
 function setScene(t) {
   t_ = t; POST = { flash: 0, sepia: 0 };
-  if (!ENV_OK) { Object.assign(ENV, ENV_HOLLOW); ENV.dia = { ...ENV.dia, exp: 1.95, hemi: 1.75, grade: ["#ffa850", .17] }; ENV_OK = true }   // luz como Volze (medida: brillo .49, negros 2 %, calidez .12)
+  if (!ENV_OK) { Object.assign(ENV, ENV_HOLLOW); ENV.dia = { ...ENV.dia, exp: 1.95, hemi: 1.75, grade: ["#ffa850", .17] }; if (typeof M_CHARCO !== "undefined") { M_CHARCO.color.set("#8fb2d4"); M_CHARCO.envMap = null; M_CHARCO.metalness = .15; M_CHARCO.roughness = .12; M_CHARCO.needsUpdate = true } ENV_OK = true }   // luz como Volze (medida: brillo .49, negros 2 %, calidez .12)
   const L = lineAt(t), N = ORDEN[L], lt = t - s(L), len = (S[L + 1] ?? DUR) - s(L), k = P(lt, 0, len), dW = kk => wt(L, kk) - s(L);
   mundoReset(); utileriaReset(); lejosReset(); TEJEDORA.ocultar(); if (typeof sallowR !== "undefined") sallowR.ocultar(); TEMBLOR = 0;
   ALL.forEach(c => { c.g.visible = false; pose(c, t, {}); quieto(c, t); setFace(c, "neutral") });
@@ -4583,7 +4629,7 @@ function setScene(t) {
 // cuadro y avisa si la cámara entra en la huella de una casa (alto supuesto 16 m, campanario 24) o queda bajo el piso.
 const dentroRect = (R, x, z, m = .5) => { const c = Math.cos(-(R.ry || 0)), s = Math.sin(-(R.ry || 0)), dx = x - R.x, dz = z - R.z, lx = dx * c - dz * s, lz = dx * s + dz * c; return Math.abs(lx) < R.w / 2 + m && Math.abs(lz) < R.d / 2 + m };
 window.CHEQUEO = () => { const TS = tomasV(), malas = [];
-  TS.forEach((T, i) => { const pasos = Math.max(12, Math.round((T.b - T.a) * 30)); let peor = null;
+  TS.forEach((T, i) => { const pasos = Math.max(12, Math.round((T.b - T.a) * 90)); let peor = null;
     for (let j = 0; j <= pasos; j++) { const u = j / pasos, t = Math.min(DUR - .01, T.a + u * (T.b - T.a)); setScene(t); const p = camV(T, u).p;
       const piso = PISO(p.x, p.z); if (p.y < piso + .3) { peor = peor || { u: +u.toFixed(2), que: "bajo el piso", p: p.toArray().map(v => +v.toFixed(1)) }; continue }
       const gente = ALL.find(k => k.g.visible && Math.hypot(k.g.position.x - p.x, k.g.position.z - p.z) < .75 && p.y < k.g.position.y + 2.4); if (gente) { peor = peor || { u: +u.toFixed(2), que: "adentro de un personaje", p: p.toArray().map(v => +v.toFixed(1)) }; continue }
@@ -4591,6 +4637,7 @@ window.CHEQUEO = () => { const TS = tomasV(), malas = [];
     if (peor) malas.push({ toma: i, frase: ORDEN[lineAt(T.a + .01)], ...peor }) });
   return malas };
 if (QS.has("chequeo")) window.MAPA = () => window.CHEQUEO();
+if (QS.has("pos")) window.MAPA = () => { setScene(1); return { boca: MONTE.bocaW(), cara: MONTE.caraW(), labio: MONTE.labioW(0) } };
 
 
 // ---------- capa 2D: color ocre por escena, viñeta y subtítulos estilo Volze (una palabra, minúscula, amarillo, contorno negro grueso, 75 % del alto)
