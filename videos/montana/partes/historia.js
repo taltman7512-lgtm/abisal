@@ -4391,37 +4391,37 @@ const TW = (n, w = 0) => () => w ? wt(I[n], w) - .15 : S[I[n]] + .001;
 const PA = (n, w, p, l, f = 55, o = {}) => ({ t: TW(n, w), p, l, f, _n: n, ...o });
 // la calle donde viven Toby y Ollie (mirando al norte, a la montaña)
 const CASA = [-1.6, 16], OLL = [-.3, 16.4];
-const RUTAS = [
-  // 1 · hoy la montaña abrió la boca; los hermanos de espaldas, chiquitos frente a la cara
-  [PA("open", 0, [3, 1.6, 34], BOCAM([0, 6, 0]), 56), PA("open", 6, [2.2, 1.5, 26], BOCAM([0, 2, 0]), 50, { h: .8 }), PA("open", 10, FRC2("ME", 3, .5, .1), HD2("ME"), 52, { h: .6 })],
-  // 2 · Gumridge desde arriba, la montaña detrás; 3 · se inclina y muerde una casa
-  [PA("rule", 0, [26, 34, 70], [0, 40, -120], 54), PA("rule", 8, [18, 26, 40], CARAM([0, -10, 0]), 52, { h: .8 }), PA("cost", 0, [14, 6, -36], CARAM([0, -20, 0]), 60), PA("cost", 6, [10, 4, -44], BOCAM(), 58, { h: .8 })],
-  // 4 · los collares de dientes, nadie sonríe
-  [PA("smile", 0, [6, 2.4, -34], [0, 1.6, -46], 54), PA("smile", 9, [3.2, 2.2, -40], [0, 1.6, -47], 50, { h: .8 })],
-  // 5 · Doctor Pell, el único que sonríe
-  [PA("pell", 0, FRC2("PELL", 4.5, .4, .1), HD2("PELL", -.5), 54), PA("pell", 7, FRC2("PELL", 3, .25, .1), HD2("PELL"), 50, { h: .8 })],
-  // 6 · Ollie y su último diente; 7 · Pell con la pinza
-  [PA("ollie", 0, FRC2("TIB", 3.6, .3, .3), HD2("TIB", -.4), 56), PA("ollie", 6, FRC2("TIB", 2.8, .5, .2), HD2("TIB", -.1), 52, { h: .8 }),
-   PA("pliers", 0, [3.6, 2.2, 13], HD2("PELL", -.4), 58), PA("pliers", 5, [2.6, 1.9, 15.2], HD2("TIB", -.2), 52, { h: .8 })],
-  // 8 · agarra la bolsa; 9 · cientos de dientes; nunca alimentó a la montaña
-  [PA("bag", 0, [2.8, 2, 19], HD2("ME", -.6), 54), PA("bag", 6, FRC2("ME", 2.8, -.5, .1), () => add(BOLSA_W(), [0, .4, 0]), 48, { h: .8 }),
-   PA("never", 0, FRC2("ME", 2.8, -.3, .2), () => add(BOLSA_W(), [0, .3, 0]), 46), PA("never", 6, FRC2("PELL", 3.2, .4, .1), HD2("PELL"), 50, { h: .8 })],
-  // 10 · la montaña escupe oro; Pell se lo queda
-  [PA("gold", 0, [4.5, 9, -30], BOCAM([0, -10, 0]), 60), PA("gold", 8, [.5, 6, -36], [2, 1.5, -58], 56, { h: .8 })],
-  // 11 · y la montaña sigue con hambre
-  [PA("hungry", 0, [0, 30, -60], CARAM(), 50), PA("hungry", 4, [0, 34, -80], CARAM([0, 8, 0]), 46, { h: .6 })],
-  // 12 · tiembla, se inclina sobre la calle; 13 · todos corren
-  [PA("rumble", 0, [3, 1.5, 34], CARAM([0, -10, 0]), 62), PA("rumble", 8, [2, 1.4, 28], CARAM([0, -14, 0]), 64, { h: .6 }), PA("run", 0, [4, 2.4, 30], [0, 1.4, 18], 58), PA("run", 4, [3.4, 2.2, 32], [0, 1.4, 22], 56, { h: .6 })],
-  // 14 · trepa al labio con la bolsa; 15 · vuelca los dientes en la boca
-  [PA("climb", 0, LABIOM([22, 3, 22]), LABIOM([3, 1, -3]), 50), PA("climb", 7, LABIOM([15, 2, 14]), LABIOM([3, .8, -3]), 46, { h: .8 }),
-   PA("pour", 0, LABIOM([13, 1.5, 12]), LABIOM([3, 0, -3]), 45), PA("pour", 7, LABIOM([10, 3, 9]), LABIOM([2, -1, -5]), 48, { h: .8 })],
-  // 16 · mastica; 17 · cierra los ojos y vuelve a subir
-  [PA("chew", 0, [0, 24, -36], BOCAM(), 58), PA("chew", 5, [0, 22, -48], BOCAM(), 54, { h: .8 }), PA("sleep", 0, [12, 8, -66], CARAM([0, 10, 0]), 54), PA("sleep", 8, [8, 4, -40], CARAM(), 56, { h: .8 })],
-  // 18 · Ollie le sonríe a la montaña; 19 · la montaña le devuelve la sonrisa
-  [PA("smiled", 0, FRC2("TIB", 3.2, .5, .1), HD2("TIB", -.2), 54), PA("smiled", 8, [2.4, 1.3, 20.5], BOCAM([0, 4, 0]), 58, { h: .8 }),
-   PA("back", 0, [2, 1.4, 24], BOCAM([0, 6, 0]), 54), PA("back", 3, [1.6, 1.4, 26], BOCAM([0, 4, 0]), 50, { h: .8 })],
-  // 20 · el loop: «por eso hoy la montaña abrió la boca» (vuelve al plano del arranque)
-  [PA("end", 0, [3.4, 1.7, 36], BOCAM([0, 8, 0]), 58), PA("end", 7, [3, 1.6, 34], BOCAM([0, 6, 0]), 56, { h: .6 })],
+const RUTAS = [];
+// TOMAS DE VOLZE: una toma = un movimiento continuo (campana de velocidad), cortes solo al cambiar de lugar
+const TT = (n, w, p0, p1, l0, l1, f0, f1, o = {}) => ({ t: TW(n, w), p0, p1, l0, l1, f0, f1, ...o });
+const TOMASV = [
+  // 0–5,7 s: arranque en la calle → la montaña abre la boca (una sola toma larga, empuje fuerte)
+  TT("open", 0, [4.5, 1.5, 44], [1, 2.2, 22], BOCAM([0, 10, 0]), BOCAM([0, 2, 0]), 58, 46),
+  // aéreo que baja sobre el pueblo hasta la cara; se inclina y muerde (cost)
+  TT("rule", 0, [34, 44, 90], [10, 20, 20], CARAM([0, -6, 0]), CARAM([0, -16, 0]), 56, 50),
+  TT("cost", 0, [20, 7, -20], [6, 3, -40], CARAM([0, -16, 0]), BOCAM(), 62, 52),
+  // la plaza con los collares → Pell (barrido)
+  TT("smile", 0, [11, 3.2, -28], [2.5, 2.2, -38.5], [0, 1.6, -47], [0, 1.6, -47], 56, 48),
+  TT("pell", 0, [4.6, 2.2, -36.5], [1.8, 1.85, -41.6], HD2("PELL", -.35), HD2("PELL", -.2), 54, 46, { tr: "barrido" }),
+  // la calle: Ollie → Pell con la pinza → la bolsa → «never»
+  TT("ollie", 0, [5, 2, 25], [1, 1.75, 19.2], () => add(headW(TIB).toArray(), [-.6, -.3, 0]), HD2("TIB", -.25), 56, 46),
+  TT("pliers", 0, [6, 2.4, 12.5], [2.6, 1.9, 16.4], HD2("PELL", -.4), HD2("TIB", -.3), 58, 50, { tr: "barrido", dir: -1 }),
+  TT("bag", 0, [-7.5, 2.1, 22], [-3, 1.8, 18.5], HD2("ME", -.5), () => add(BOLSA_W(), [0, .3, 0]), 54, 46, { tr: "barrido" }),
+  // el oro y el hambre
+  TT("gold", 0, [2, 12, -24], [1.2, 5, -42], BOCAM([0, -6, 0]), [2, 1.6, -58], 60, 54),
+  TT("hungry", 0, [0, 22, -46], [0, 31, -80], CARAM(), CARAM([0, 8, 0]), 54, 44),
+  // se inclina sobre la calle y todos corren (una toma larga que retrocede delante de la gente)
+  TT("rumble", 0, [3.5, 1.6, 40], [2, 1.4, 25], CARAM([0, -6, 0]), CARAM([0, -14, 0]), 58, 66),
+  TT("run", 0, [3, 2.2, 24], [3.6, 2.4, 36], [0, 1.5, 15], [0, 1.5, 24], 60, 56, { tr: "barrido" }),
+  // el labio: trepa y vuelca (una toma que rodea)
+  TT("climb", 0, LABIOM([30, 5, 30]), LABIOM([12, 1.8, 12]), LABIOM([3, 1, -3]), LABIOM([3, .8, -3]), 52, 44),
+  TT("pour", 0, LABIOM([15, 1.8, 14]), LABIOM([5, 3.2, 6]), LABIOM([3, 0, -3]), LABIOM([2, -1, -5]), 46, 52, { tr: "barrido" }),
+  // mastica, se duerme y vuelve a subir (una sola toma que se aleja)
+  TT("chew", 0, [0, 19, -56], [6, 14, -30], BOCAM(), CARAM([0, 6, 0]), 54, 58),
+  // Ollie le sonríe → la montaña le devuelve la sonrisa → loop
+  TT("smiled", 0, FRC2("TIB", 4.6, .7, .1), FRC2("TIB", 2.7, .3, .1), HD2("TIB", -.25), HD2("TIB", -.2), 56, 48),
+  TT("back", 0, [3, 1.4, 28], [1.4, 1.6, 20], BOCAM([0, 6, 0]), BOCAM([0, 3, 0]), 56, 48, { tr: "barrido" }),
+  TT("end", 0, [5, 1.6, 46], [2.4, 1.7, 30], BOCAM([0, 9, 0]), BOCAM([0, 5, 0]), 60, 52),
 ];
 const RUTA_DE = {}; ORDEN.forEach((n, L) => { RUTAS.forEach((R, i) => { if (R.some(p => p._n === n)) RUTA_DE[L] = i }) });
 const SHOTS = Object.fromEntries(ORDEN.map((n, i) => [i, [sh(0, [0, 10, 40], [0, 10, 40], [0, 0, 0], null, 50)]]));
@@ -4487,7 +4487,26 @@ function rutaCam(t) { const RS = rutasPrep(); if (!RS.length) return null; let r
   const A = pt(i - 1), B = pt(i), C = pt(i + 1), D = pt(i + 2);
   return { p: CATR(A.p, B.p, C.p, D.p, e), l: CATR(A.l, B.l, C.l, D.l, e), f: lerp(B.f, C.f, e) } }
 if (typeof RUTAS !== "undefined") window.SUBF = t => { const RS = rutasPrep(); for (const R of RS) if (Math.abs(t - R[0].t) < 1 / 60) return 1; for (let L = 1; L < S.length; L++) if (Math.abs(t - S[L]) < 1 / 60) return 1; return 5 };
-function camara(t) { const RC_ = rutaCam(t);
+// ---------- TOMAS DE VOLZE (29-nov-2026, medido a 30 fps en sus 10 videos más vistos): cada toma es UN movimiento continuo
+// con perfil de velocidad en campana suave (0,75 al empezar → 1,3 en el medio → 0,75 al terminar; nunca se para), ≈ 40 % del
+// ancho por segundo, empuje hacia adelante, tomas de ≈ 3–5 s. Entre tomas del mismo lugar: barrido de 0,2 s; si cambia el
+// lugar, corte. La escena define `TOMASV = [{ t: () => s, p0, p1, l0, l1, f0, f1, tr }]` (p/l pueden ser funciones).
+const camV = (T, u) => { const e = (.75 * u + .55 * (1 - Math.cos(Math.PI * u)) / Math.PI) / (.75 + 1.1 / Math.PI);
+  const p0 = V_(...val(T.p0, u)), p1 = V_(...val(T.p1 ?? T.p0, u)), l0 = V_(...val(T.l0, u)), l1 = V_(...val(T.l1 ?? T.l0, u));
+  const mid = p0.clone().lerp(p1, .5).add(V_(0, T.arco ?? 0, 0)), p = p0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(p1.clone().multiplyScalar(e * e));
+  return { p, l: l0.lerp(l1, e), f: lerp(T.f0 ?? 55, T.f1 ?? T.f0 ?? 55, e) } };
+let TV_CACHE = null;
+const tomasV = () => TV_CACHE ||= TOMASV.map(T => ({ ...T, a: T.t() })).sort((x, y) => x.a - y.a).map((T, i, A) => ({ ...T, b: A[i + 1]?.a ?? DUR }));
+function camaraV(t) { const TS = tomasV(); let k = 0; TS.forEach((T, i) => { if (t >= T.a) k = i }); const T = TS[k], N = TS[k + 1];
+  const u = cl((t - T.a) / Math.max(.05, T.b - T.a)), c = camV(T, u); let giro = 0; const BW = .22;
+  if (N && N.tr === "barrido" && N.a - t < BW / 2) { const w = 1 - (N.a - t) / (BW / 2); giro = -(N.dir ?? 1) * w * w * 1.2 }
+  if (T.tr === "barrido" && k > 0 && t - T.a < BW / 2) { const w = 1 - (t - T.a) / (BW / 2); giro = (T.dir ?? 1) * w * w * w * 1.2 }
+  MA.lookAt(c.p, c.l, V_(0, 1, 0)); const quat = new THREE.Quaternion().setFromRotationMatrix(MA); if (giro) quat.premultiply(new THREE.Quaternion().setFromAxisAngle(V_(0, 1, 0), giro));
+  const n1 = Math.sin(t * 5.3) + Math.sin(t * 8.1 + 1.3) * .6, n2 = Math.sin(t * 4.7 + 2) + Math.sin(t * 9.3 + .7) * .6; quat.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(n2 * .0018, n1 * .0018, 0)));
+  if (TEMBLOR) { c.p.x += (Math.sin(t * 75) + Math.sin(t * 47 + 1) * .5) * TEMBLOR; c.p.y += Math.sin(t * 63 + 2) * TEMBLOR * 1.2 }
+  window.CAM_L = c.l.toArray(); POST.tapa = null; cam.position.copy(c.p); cam.quaternion.copy(quat); if (cam.fov !== c.f) { cam.fov = c.f; cam.updateProjectionMatrix() } }
+if (typeof TOMASV !== "undefined") window.SUBF = t => { const TS = tomasV(); for (let i = 1; i < TS.length; i++) { const d = t - TS[i].a; if (Math.abs(d) < 1 / 60) return TS[i].tr === "barrido" ? 10 : 1; if (TS[i].tr === "barrido" && Math.abs(d) < .11) return 10 } return 5 };
+function camara(t) { if (typeof TOMASV !== "undefined") return camaraV(t); const RC_ = rutaCam(t);
   const mira = (p, l) => { MA.lookAt(p, l, V_(0, 1, 0)); return new THREE.Quaternion().setFromRotationMatrix(MA) };
   if (RC_) { window.CAM_L = RC_.l.toArray(); const pos = RC_.p, quat = mira(pos, RC_.l);
     const n1 = Math.sin(t * 5.3) + Math.sin(t * 8.1 + 1.3) * .6 + Math.sin(t * 13.7 + .4) * .3, n2 = Math.sin(t * 4.7 + 2) + Math.sin(t * 9.3 + .7) * .6 + Math.sin(t * 15.1) * .3;
@@ -4517,7 +4536,7 @@ let ENV_OK = false;
 window.MAPA = () => RECTS.map(R => [R.x, R.z, R.w, R.d, R.ry || 0]);
 function setScene(t) {
   t_ = t; POST = { flash: 0, sepia: 0 };
-  if (!ENV_OK) { Object.assign(ENV, ENV_HOLLOW); ENV_OK = true }
+  if (!ENV_OK) { Object.assign(ENV, ENV_HOLLOW); ENV.dia = { ...ENV.dia, exp: 1.95, hemi: 1.75, grade: ["#ffa850", .17] }; ENV_OK = true }   // luz como Volze (medida: brillo .49, negros 2 %, calidez .12)
   const L = lineAt(t), N = ORDEN[L], lt = t - s(L), len = (S[L + 1] ?? DUR) - s(L), k = P(lt, 0, len), dW = kk => wt(L, kk) - s(L);
   mundoReset(); utileriaReset(); lejosReset(); TEJEDORA.ocultar(); if (typeof sallowR !== "undefined") sallowR.ocultar(); TEMBLOR = 0;
   ALL.forEach(c => { c.g.visible = false; pose(c, t, {}); quieto(c, t); setFace(c, "neutral") });
