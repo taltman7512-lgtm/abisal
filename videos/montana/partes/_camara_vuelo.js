@@ -54,17 +54,21 @@ if (typeof RUTAS !== "undefined") window.SUBF = t => { const RS = rutasPrep(); f
 // toma anterior (POSES, precalculadas) y vuela hasta el sujeto nuevo; si es lejos tarda más (≤ 0,85 s) y sube en arco sobre los techos.
 let POSES = null, PREP = false;
 function prepPoses() { const TS = tomasV(); PREP = true; POSES = [];
-  TS.forEach((T, i) => { setScene(T.a + .002); const ini = T.beat ? camB({ ...T, lld: 1e-6 }, 1e-5).p : camV(T, 0).p; const prev = POSES[i - 1];
-    T.lld = prev && T.beat && !T.de ? Math.min(.85, Math.max(.3, .32 + prev.p.distanceTo(ini) / 300), (T.b - T.a) * .5) : Math.min(.5, Math.max(.28, .28 + .1 * (T.b - T.a - 1.2)), (T.b - T.a) * .25);
-    setScene(T.b - .002); POSES[i] = camV(T, 1) });
+  TS.forEach((T, i) => { const prev = TS[i - 1];
+    if (prev && T.beat && !T.de) { setScene(T.a + .002); const ini = camB({ ...T, lld: 1e-6 }, 1e-5).p; setScene(prev.b - .002); const d = camV(prev, 1).p.distanceTo(ini);
+      T.dist = d; T.latigo = d < 8; T.lld = T.latigo ? .32 : Math.min(2.6, Math.max(.7, .7 + d / 75));   // Fable: 10 m → 0,83 s, 60 m → 1,5 s, 150 m → 2,6 s
+      T.a = Math.max(prev.a + .7, T.a - (T.latigo ? .15 : .75 * T.lld)); prev.b = T.a; T.lld = Math.min(T.lld, (T.b - T.a) * .75) }
+    else if (T.beat) T.lld = Math.min(.5, Math.max(.28, .28 + .1 * (T.b - T.a - 1.2)), (T.b - T.a) * .25);
+    if (prev) { setScene(prev.b - .002); POSES[i - 1] = camV(prev, 1) } });
+  const U = TS[TS.length - 1]; setScene(U.b - .002); POSES[TS.length - 1] = camV(U, 1);
   PREP = false }
 const camB = (T, u) => { const D = T.b - T.a, tt = u * D, ll = T.lld ?? T.ll ?? .4, C = V_(...val(T.c, u)), L = C.clone().add(V_(...(T.lo ?? [0, 0, 0])));
   const orb = (v, da = 0, kr = 1, dh = 0) => { const e = v * .6 + v * v * (3 - 2 * v) * .4, a = lerp(T.a0, T.a1 ?? T.a0, e) + da, r = lerp(T.r0, T.r1 ?? T.r0, e) * kr, h = lerp(T.h0, T.h1 ?? T.h0, e) + dh; return V_(C.x + Math.sin(a) * r, C.y + h, C.z + Math.cos(a) * r) };
   if (tt >= ll) { const v = (tt - ll) / Math.max(.05, D - ll), s = Math.min(1, (tt - ll) / .18), k = .95 + .05 * s * s * (3 - 2 * s); return { p: orb(v, 0, k), l: L, f: lerp(T.fz ?? 40, T.f1 ?? 52, v * v * (3 - 2 * v)) - 1.6 * (1 - s) } }
-  const x = tt / ll, e = 1 - Math.pow(1 - x, 3.2), P1 = orb(0, 0, .95);
+  const x = tt / ll, P1 = orb(0, 0, .95), VIAJE = !T.de && !T.latigo && POSES && POSES[T.i - 1], e = VIAJE ? .85 * (1 - Math.cos(Math.PI * Math.pow(x, .75))) / 2 + .15 * x : 1 - Math.pow(1 - x, 3.2);
   const PV = !T.de && POSES && POSES[T.i - 1], P0 = T.de ? V_(...val(T.de, 0)) : PV ? PV.p.clone() : orb(0, T.sw ?? .45, T.kr ?? 2.2, T.dh ?? T.r0 * .3);
-  const mid = P0.clone().lerp(P1, .5).add(V_(0, T.arco ?? Math.min(30, P0.distanceTo(P1) * .22), 0)), p = P0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(P1.clone().multiplyScalar(e * e));
-  const L0 = T.del ? V_(...val(T.del, 0)) : PV ? PV.l.clone() : L.clone(), el = 1 - Math.pow(1 - Math.min(1, x * 1.5), 3);
+  const mid = P0.clone().lerp(P1, .5).add(V_(0, T.arco ?? Math.min(18, Math.max(2, P0.distanceTo(P1) * .12)), 0)), p = P0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(P1.clone().multiplyScalar(e * e));
+  const L0 = T.del ? V_(...val(T.del, 0)) : PV ? PV.l.clone() : L.clone(), el = VIAJE ? (q => q * q * (3 - 2 * q))(Math.min(1, x / (ll < 1 ? .5 : .65))) : 1 - Math.pow(1 - Math.min(1, x * 1.5), 3);
   return { p, l: L0.lerp(L, el), f: lerp(T.fd ?? (PV ? PV.f : (T.fz ?? 40) + 16), (T.fz ?? 40) - 1.6, e) } };
 const camV = (T, u) => { if (T.beat) return camB(T, u); const e = (.75 * u + .55 * (1 - Math.cos(Math.PI * u)) / Math.PI) / (.75 + 1.1 / Math.PI);
   const p0 = V_(...val(T.p0, u)), p1 = V_(...val(T.p1 ?? T.p0, u)), l0 = V_(...val(T.l0, u)), l1 = V_(...val(T.l1 ?? T.l0, u));
@@ -81,7 +85,7 @@ function camaraV(t) { if (PREP) return; if (!POSES) { prepPoses(); setScene(t); 
   const n1 = Math.sin(t * 5.3) + Math.sin(t * 8.1 + 1.3) * .6, n2 = Math.sin(t * 4.7 + 2) + Math.sin(t * 9.3 + .7) * .6; quat.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(n2 * (T.beat ? .0055 : .0018), n1 * (T.beat ? .0055 : .0018), 0)));
   if (TEMBLOR) { c.p.x += (Math.sin(t * 75) + Math.sin(t * 47 + 1) * .5) * TEMBLOR; c.p.y += Math.sin(t * 63 + 2) * TEMBLOR * 1.2 }
   window.CAM_L = c.l.toArray(); POST.tapa = null; cam.position.copy(c.p); cam.quaternion.copy(quat); if (cam.fov !== c.f) { cam.fov = c.f; cam.updateProjectionMatrix() } }
-if (typeof TOMASV !== "undefined") window.SUBF = t => { const TS = tomasV(); for (let i = 0; i < TS.length; i++) if (TS[i].beat && t > TS[i].a - 1 / 60 && t < TS[i].a + (TS[i].lld ?? .42)) return 10; for (let i = 1; i < TS.length; i++) { const d = t - TS[i].a; if (Math.abs(d) < 1 / 60) return TS[i].tr === "barrido" ? 10 : 1; if (TS[i].tr === "barrido" && Math.abs(d) < .11) return 10 } return 5 };
+if (typeof TOMASV !== "undefined") window.SUBF = t => { const TS = tomasV(); for (let i = 0; i < TS.length; i++) if (TS[i].beat && (TS[i].de || TS[i].latigo) && t > TS[i].a - 1 / 60 && t < TS[i].a + (TS[i].lld ?? .42)) return 10; for (let i = 1; i < TS.length; i++) { const d = t - TS[i].a; if (Math.abs(d) < 1 / 60) return TS[i].tr === "barrido" ? 10 : 1; if (TS[i].tr === "barrido" && Math.abs(d) < .11) return 10 } return 5 };
 function camara(t) { if (typeof TOMASV !== "undefined") return camaraV(t); const RC_ = rutaCam(t);
   const mira = (p, l) => { MA.lookAt(p, l, V_(0, 1, 0)); return new THREE.Quaternion().setFromRotationMatrix(MA) };
   if (RC_) { window.CAM_L = RC_.l.toArray(); const pos = RC_.p, quat = mira(pos, RC_.l);
@@ -105,3 +109,4 @@ function camara(t) { if (typeof TOMASV !== "undefined") return camaraV(t); const
   quat.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(n2 * .0026, n1 * .0026, 0)));
   const sk = (T.s.shake || 0) * .35 + TEMBLOR; if (sk) { pos.x += (Math.sin(t * 75) + Math.sin(t * 47 + 1) * .5) * sk; pos.y += Math.sin(t * 63 + 2) * sk * 1.2 }
   cam.position.copy(pos); cam.quaternion.copy(quat); if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix() } }
+if (typeof TOMASV !== "undefined") window.SHUTF = t => { const TS = tomasV(); for (const T of TS) if (T.beat && !T.de && !T.latigo && t > T.a && t < T.a + (T.lld ?? 0)) return .3; return .45 };   // pasadas: obturador corto, se lee el mundo
