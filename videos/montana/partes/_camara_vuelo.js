@@ -46,22 +46,42 @@ if (typeof RUTAS !== "undefined") window.SUBF = t => { const RS = rutasPrep(); f
 // con perfil de velocidad en campana suave (0,75 al empezar → 1,3 en el medio → 0,75 al terminar; nunca se para), ≈ 40 % del
 // ancho por segundo, empuje hacia adelante, tomas de ≈ 3–5 s. Entre tomas del mismo lugar: barrido de 0,2 s; si cambia el
 // lugar, corte. La escena define `TOMASV = [{ t: () => s, p0, p1, l0, l1, f0, f1, tr }]` (p/l pueden ser funciones).
-const camV = (T, u) => { const e = (.75 * u + .55 * (1 - Math.cos(Math.PI * u)) / Math.PI) / (.75 + 1.1 / Math.PI);
+// TOMA «LLEGA» (dueño, 29-nov-2026): llegada rápida y frenada (≈ 0,4 s) que termina con zoom sobre lo que se nombra,
+// y después, mientras se habla de eso, se aleja o lo rodea despacio. `{ beat, c, a0, a1, r0, r1, h0, h1, lo, fz, f1, ll, de, fd }`.
+// Ajustes de Fable: llegada 0,28–0,5 s según el largo (≤ 25 % del plano), rebote a 0,95·r que se acomoda en 0,18 s,
+// entrada desde 2,2·r, lado alternado (sw), y en la fase de habla «alejar» O «rodear» (el tamaño cambia ≤ 1,6×).
+// SIN CORTES (dueño, 29-nov-2026: «sacá todos los cortes, que sea todo transiciones»): cada llegada sale de donde terminó la
+// toma anterior (POSES, precalculadas) y vuela hasta el sujeto nuevo; si es lejos tarda más (≤ 0,85 s) y sube en arco sobre los techos.
+let POSES = null, PREP = false;
+function prepPoses() { const TS = tomasV(); PREP = true; POSES = [];
+  TS.forEach((T, i) => { setScene(T.a + .002); const ini = T.beat ? camB({ ...T, lld: 1e-6 }, 1e-5).p : camV(T, 0).p; const prev = POSES[i - 1];
+    T.lld = prev && T.beat && !T.de ? Math.min(.85, Math.max(.3, .32 + prev.p.distanceTo(ini) / 300), (T.b - T.a) * .5) : Math.min(.5, Math.max(.28, .28 + .1 * (T.b - T.a - 1.2)), (T.b - T.a) * .25);
+    setScene(T.b - .002); POSES[i] = camV(T, 1) });
+  PREP = false }
+const camB = (T, u) => { const D = T.b - T.a, tt = u * D, ll = T.lld ?? T.ll ?? .4, C = V_(...val(T.c, u)), L = C.clone().add(V_(...(T.lo ?? [0, 0, 0])));
+  const orb = (v, da = 0, kr = 1, dh = 0) => { const e = v * .6 + v * v * (3 - 2 * v) * .4, a = lerp(T.a0, T.a1 ?? T.a0, e) + da, r = lerp(T.r0, T.r1 ?? T.r0, e) * kr, h = lerp(T.h0, T.h1 ?? T.h0, e) + dh; return V_(C.x + Math.sin(a) * r, C.y + h, C.z + Math.cos(a) * r) };
+  if (tt >= ll) { const v = (tt - ll) / Math.max(.05, D - ll), s = Math.min(1, (tt - ll) / .18), k = .95 + .05 * s * s * (3 - 2 * s); return { p: orb(v, 0, k), l: L, f: lerp(T.fz ?? 40, T.f1 ?? 52, v * v * (3 - 2 * v)) - 1.6 * (1 - s) } }
+  const x = tt / ll, e = 1 - Math.pow(1 - x, 3.2), P1 = orb(0, 0, .95);
+  const PV = !T.de && POSES && POSES[T.i - 1], P0 = T.de ? V_(...val(T.de, 0)) : PV ? PV.p.clone() : orb(0, T.sw ?? .45, T.kr ?? 2.2, T.dh ?? T.r0 * .3);
+  const mid = P0.clone().lerp(P1, .5).add(V_(0, T.arco ?? Math.min(30, P0.distanceTo(P1) * .22), 0)), p = P0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(P1.clone().multiplyScalar(e * e));
+  const L0 = T.del ? V_(...val(T.del, 0)) : PV ? PV.l.clone() : L.clone(), el = 1 - Math.pow(1 - Math.min(1, x * 1.5), 3);
+  return { p, l: L0.lerp(L, el), f: lerp(T.fd ?? (PV ? PV.f : (T.fz ?? 40) + 16), (T.fz ?? 40) - 1.6, e) } };
+const camV = (T, u) => { if (T.beat) return camB(T, u); const e = (.75 * u + .55 * (1 - Math.cos(Math.PI * u)) / Math.PI) / (.75 + 1.1 / Math.PI);
   const p0 = V_(...val(T.p0, u)), p1 = V_(...val(T.p1 ?? T.p0, u)), l0 = V_(...val(T.l0, u)), l1 = V_(...val(T.l1 ?? T.l0, u));
   let p; if (T.orb) { const O = T.orb, c = V_(...val(O.c, u)), a = lerp(O.a0, O.a1, e), r = lerp(O.r0, O.r1 ?? O.r0, e), h = lerp(O.h0, O.h1 ?? O.h0, e); p = V_(c.x + Math.sin(a) * r, c.y + h, c.z + Math.cos(a) * r) }   // órbita alrededor del sujeto
   else { const mid = p0.clone().lerp(p1, .5).add(V_(0, T.arco ?? 0, 0)); p = p0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(p1.clone().multiplyScalar(e * e)) }
   return { p, l: l0.lerp(l1, e), f: lerp(T.f0 ?? 55, T.f1 ?? T.f0 ?? 55, e) } };
 let TV_CACHE = null;
-const tomasV = () => TV_CACHE ||= TOMASV.map(T => ({ ...T, a: T.t() })).sort((x, y) => x.a - y.a).map((T, i, A) => ({ ...T, b: A[i + 1]?.a ?? DUR }));
-function camaraV(t) { const TS = tomasV(); let k = 0; TS.forEach((T, i) => { if (t >= T.a) k = i }); const T = TS[k], N = TS[k + 1];
+const tomasV = () => TV_CACHE ||= TOMASV.map(T => ({ ...T, a: T.t() })).sort((x, y) => x.a - y.a).map((T, i, A) => ({ ...T, i, b: A[i + 1]?.a ?? DUR }));
+function camaraV(t) { if (PREP) return; if (!POSES) { prepPoses(); setScene(t); return } const TS = tomasV(); let k = 0; TS.forEach((T, i) => { if (t >= T.a) k = i }); const T = TS[k], N = TS[k + 1];
   const u = cl((t - T.a) / Math.max(.05, T.b - T.a)), c = camV(T, u); let giro = 0; const BW = .22;
   if (N && N.tr === "barrido" && N.a - t < BW / 2) { const w = 1 - (N.a - t) / (BW / 2); giro = -(N.dir ?? 1) * w * w * 1.2 }
   if (T.tr === "barrido" && k > 0 && t - T.a < BW / 2) { const w = 1 - (t - T.a) / (BW / 2); giro = (T.dir ?? 1) * w * w * w * 1.2 }
   MA.lookAt(c.p, c.l, V_(0, 1, 0)); const quat = new THREE.Quaternion().setFromRotationMatrix(MA); if (giro) quat.premultiply(new THREE.Quaternion().setFromAxisAngle(V_(0, 1, 0), giro));
-  const n1 = Math.sin(t * 5.3) + Math.sin(t * 8.1 + 1.3) * .6, n2 = Math.sin(t * 4.7 + 2) + Math.sin(t * 9.3 + .7) * .6; quat.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(n2 * .0018, n1 * .0018, 0)));
+  const n1 = Math.sin(t * 5.3) + Math.sin(t * 8.1 + 1.3) * .6, n2 = Math.sin(t * 4.7 + 2) + Math.sin(t * 9.3 + .7) * .6; quat.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(n2 * (T.beat ? .0055 : .0018), n1 * (T.beat ? .0055 : .0018), 0)));
   if (TEMBLOR) { c.p.x += (Math.sin(t * 75) + Math.sin(t * 47 + 1) * .5) * TEMBLOR; c.p.y += Math.sin(t * 63 + 2) * TEMBLOR * 1.2 }
   window.CAM_L = c.l.toArray(); POST.tapa = null; cam.position.copy(c.p); cam.quaternion.copy(quat); if (cam.fov !== c.f) { cam.fov = c.f; cam.updateProjectionMatrix() } }
-if (typeof TOMASV !== "undefined") window.SUBF = t => { const TS = tomasV(); for (let i = 1; i < TS.length; i++) { const d = t - TS[i].a; if (Math.abs(d) < 1 / 60) return TS[i].tr === "barrido" ? 10 : 1; if (TS[i].tr === "barrido" && Math.abs(d) < .11) return 10 } return 5 };
+if (typeof TOMASV !== "undefined") window.SUBF = t => { const TS = tomasV(); for (let i = 0; i < TS.length; i++) if (TS[i].beat && t > TS[i].a - 1 / 60 && t < TS[i].a + (TS[i].lld ?? .42)) return 10; for (let i = 1; i < TS.length; i++) { const d = t - TS[i].a; if (Math.abs(d) < 1 / 60) return TS[i].tr === "barrido" ? 10 : 1; if (TS[i].tr === "barrido" && Math.abs(d) < .11) return 10 } return 5 };
 function camara(t) { if (typeof TOMASV !== "undefined") return camaraV(t); const RC_ = rutaCam(t);
   const mira = (p, l) => { MA.lookAt(p, l, V_(0, 1, 0)); return new THREE.Quaternion().setFromRotationMatrix(MA) };
   if (RC_) { window.CAM_L = RC_.l.toArray(); const pos = RC_.p, quat = mira(pos, RC_.l);
