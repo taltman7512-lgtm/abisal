@@ -157,3 +157,16 @@ Construido con tres agentes (rana + cueva, pueblo gris/rojo, elenco) sobre copia
 - En una pasada que arranca en la frase anterior, el sujeto todavía no está en su lugar: la llegada apunta a la posición
   que tendrá en la palabra (`T.cIni`, `T.relIni` en `prepPoses`).
 - Lo que se nombra y se mueve (globo, punta de la lengua) no se filma a < 6 m: llena la pantalla.
+- **Revisión del dueño (29-nov-2026): «cambiá los errores, chequeá superposiciones, que la cámara no se meta en ningún
+  objeto y que la historia se entienda».** Se hizo así y conviene repetirlo en cada video:
+  1. **Chequeo v2** (`CHEQUEO` en `videos/rana/partes/_escenas_tej.js`): alto REAL de cada casa con un rayo desde arriba
+     (+2,5 m de aire), rayos contra la criatura y la cueva, distancia a la lengua y al globo, cabezas a ≥ 1,05 m, y una
+     pasada aparte cada 0,2 s que avisa personajes encimados. Tiene que dar `[]` antes de renderizar.
+  2. **Revisor-volze frase por frase** con el guion y los tiempos: «¿la imagen muestra lo que dice la voz?». La primera
+     vuelta encontró 10 de 22 frases que no se entendían (el granero de Pike no aparecía, el plato, la mamá revisando, los
+     chicos colgados invisibles por no ponerlos `visible`), el borde del mundo (las bandas de montañas planas de
+     `_lejos_tej.js` se ven como recortes grises de día: esconder las bandas 1 y 2) y la cara de Pike quemada (sin contraluz
+     y exposición ×0,64 en la cueva).
+  3. Si lo que se nombra es un recuerdo (el granero que se llevó la lengua), **mostrarlo** (sepia fuerte, `POST.sepia = 1`).
+  4. Plano a dos: los dos personajes del mismo lado de la mesa / de la puerta y la cámara del lado de la calle; nunca
+     filmar a alguien que mira hacia una pared.

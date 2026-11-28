@@ -57,7 +57,7 @@ function prepPoses() { const TS = tomasV(); PREP = true; POSES = [];
   TS.forEach((T, i) => { const prev = TS[i - 1];
     if (prev && T.beat && !T.de) { setScene(T.a + .002); T.cIni = V_(...val(T.c, 0)); T.relIni = T.rel ? T.rel.g.rotation.y : 0; const ini = camB({ ...T, lld: 1e-6 }, 1e-5).p; setScene(prev.b - .002); const d = camV(prev, 1).p.distanceTo(ini);
       T.dist = d; T.latigo = d < 8; T.lld = T.latigo ? .32 : Math.min(1.4, Math.max(.55, .55 + d / 160));   // Fable: 10 m → 0,83 s, 60 m → 1,5 s, 150 m → 2,6 s
-      T.a = Math.max(prev.a + .7, T.a - (T.latigo ? .15 : .75 * T.lld)); prev.b = T.a; T.lld = Math.min(T.lld, (T.b - T.a) * .5) }
+      T.a = Math.max(prev.a + .7, T.a - (T.latigo ? .15 : (T.pre ?? .75) * T.lld)); prev.b = T.a; T.lld = Math.min(T.lld, (T.b - T.a) * .5) }
     else if (T.beat) T.lld = Math.min(.5, Math.max(.28, .28 + .1 * (T.b - T.a - 1.2)), (T.b - T.a) * .25);
     if (prev) { setScene(prev.b - .002); POSES[i - 1] = camV(prev, 1) } });
   const U = TS[TS.length - 1]; setScene(U.b - .002); POSES[TS.length - 1] = camV(U, 1);
