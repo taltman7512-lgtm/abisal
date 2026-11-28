@@ -48,7 +48,8 @@ if (typeof RUTAS !== "undefined") window.SUBF = t => { const RS = rutasPrep(); f
 // lugar, corte. La escena define `TOMASV = [{ t: () => s, p0, p1, l0, l1, f0, f1, tr }]` (p/l pueden ser funciones).
 const camV = (T, u) => { const e = (.75 * u + .55 * (1 - Math.cos(Math.PI * u)) / Math.PI) / (.75 + 1.1 / Math.PI);
   const p0 = V_(...val(T.p0, u)), p1 = V_(...val(T.p1 ?? T.p0, u)), l0 = V_(...val(T.l0, u)), l1 = V_(...val(T.l1 ?? T.l0, u));
-  const mid = p0.clone().lerp(p1, .5).add(V_(0, T.arco ?? 0, 0)), p = p0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(p1.clone().multiplyScalar(e * e));
+  let p; if (T.orb) { const O = T.orb, c = V_(...val(O.c, u)), a = lerp(O.a0, O.a1, e), r = lerp(O.r0, O.r1 ?? O.r0, e), h = lerp(O.h0, O.h1 ?? O.h0, e); p = V_(c.x + Math.sin(a) * r, c.y + h, c.z + Math.cos(a) * r) }   // órbita alrededor del sujeto
+  else { const mid = p0.clone().lerp(p1, .5).add(V_(0, T.arco ?? 0, 0)); p = p0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(p1.clone().multiplyScalar(e * e)) }
   return { p, l: l0.lerp(l1, e), f: lerp(T.f0 ?? 55, T.f1 ?? T.f0 ?? 55, e) } };
 let TV_CACHE = null;
 const tomasV = () => TV_CACHE ||= TOMASV.map(T => ({ ...T, a: T.t() })).sort((x, y) => x.a - y.a).map((T, i, A) => ({ ...T, b: A[i + 1]?.a ?? DUR }));

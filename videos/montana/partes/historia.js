@@ -4394,19 +4394,21 @@ const CASA = [-1.6, 16], OLL = [-.3, 16.4];
 const RUTAS = [];
 // TOMAS DE VOLZE: una toma = un movimiento continuo (campana de velocidad), cortes solo al cambiar de lugar
 const TT = (n, w, p0, p1, l0, l1, f0, f1, o = {}) => ({ t: TW(n, w), p0, p1, l0, l1, f0, f1, ...o });
+const OR = (n, w, c, a0, a1, r0, r1, h0, h1, l0, l1, f0, f1, o = {}) => ({ t: TW(n, w), orb: { c, a0, a1, r0, r1, h0, h1 }, p0: [0, 0, 0], l0, l1, f0, f1, ...o });
+const PIE = k => () => k.g.position.toArray();
 const TOMASV = [
   // 0–5,7 s: arranque en la calle → la montaña abre la boca (una sola toma larga, empuje fuerte)
-  TT("open", 0, [4.5, 1.5, 44], [1, 2.2, 22], BOCAM([0, 10, 0]), BOCAM([0, 2, 0]), 58, 46),
+  TT("open", 0, [2.2, 1.5, 44], [.8, 2.2, 22], BOCAM([0, 10, 0]), BOCAM([0, 2, 0]), 58, 46),
   // aéreo que baja sobre el pueblo hasta la cara; se inclina y muerde (cost)
   TT("rule", 0, [34, 44, 90], [10, 20, 20], CARAM([0, -6, 0]), CARAM([0, -16, 0]), 56, 50),
-  TT("cost", 0, [20, 7, -20], [6, 3, -40], CARAM([0, -16, 0]), BOCAM(), 62, 52),
+  TT("cost", 0, [5, 9, -28], [3.5, 4, -40], CARAM([0, -16, 0]), BOCAM(), 62, 52),
   // la plaza con los collares → Pell (barrido)
-  TT("smile", 0, [11, 3.2, -28], [2.5, 2.2, -38.5], [0, 1.6, -47], [0, 1.6, -47], 56, 48),
-  TT("pell", 0, [4.6, 2.2, -36.5], [1.8, 1.85, -41.6], HD2("PELL", -.35), HD2("PELL", -.2), 54, 46, { tr: "barrido" }),
+  OR("smile", 0, [0, 0, -47], .55, -.35, 10, 8, 2.8, 2.3, [0, 1.6, -47], [0, 1.6, -47], 56, 50),
+  OR("pell", 0, PIE(PAPA), .7, .05, 5.2, 3.4, 2.1, 1.9, HD2("PELL", -.35), HD2("PELL", -.2), 54, 48, { tr: "barrido" }),
   // la calle: Ollie → Pell con la pinza → la bolsa → «never»
-  TT("ollie", 0, [5, 2, 25], [1, 1.75, 19.2], () => add(headW(TIB).toArray(), [-.6, -.3, 0]), HD2("TIB", -.25), 56, 46),
-  TT("pliers", 0, [6, 2.4, 12.5], [2.6, 1.9, 16.4], HD2("PELL", -.4), HD2("TIB", -.3), 58, 50, { tr: "barrido", dir: -1 }),
-  TT("bag", 0, [-7.5, 2.1, 22], [-3, 1.8, 18.5], HD2("ME", -.5), () => add(BOLSA_W(), [0, .3, 0]), 54, 46, { tr: "barrido" }),
+  OR("ollie", 0, PIE(TIB), .75, .1, 5.5, 3.4, 1.8, 1.5, () => add(headW(TIB).toArray(), [-.6, -.3, 0]), HD2("TIB", -.25), 56, 48),
+  TT("pliers", 0, [4.4, 2.4, 12.5], [2.6, 1.9, 16.4], HD2("PELL", -.4), HD2("TIB", -.3), 58, 50, { tr: "barrido", dir: -1 }),
+    OR("bag", 0, PIE(ME), 1.35, 2, 3.8, 3, 1.8, 1.6, HD2("ME", -.5), () => add(BOLSA_W(), [0, .3, 0]), 54, 48, { tr: "barrido" }),
   // el oro y el hambre
   TT("gold", 0, [2, 12, -24], [1.2, 5, -42], BOCAM([0, -6, 0]), [2, 1.6, -58], 60, 54),
   TT("hungry", 0, [0, 22, -46], [0, 31, -80], CARAM(), CARAM([0, 8, 0]), 54, 44),
@@ -4415,13 +4417,13 @@ const TOMASV = [
   TT("run", 0, [3, 2.2, 24], [3.6, 2.4, 36], [0, 1.5, 15], [0, 1.5, 24], 60, 56, { tr: "barrido" }),
   // el labio: trepa y vuelca (una toma que rodea)
   TT("climb", 0, LABIOM([30, 5, 30]), LABIOM([12, 1.8, 12]), LABIOM([3, 1, -3]), LABIOM([3, .8, -3]), 52, 44),
-  TT("pour", 0, LABIOM([15, 1.8, 14]), LABIOM([5, 3.2, 6]), LABIOM([3, 0, -3]), LABIOM([2, -1, -5]), 46, 52, { tr: "barrido" }),
+  TT("pour", 0, LABIOM([15, 1.8, 14]), LABIOM([9, 2.4, 9]), LABIOM([3, 0, -3]), LABIOM([2, -1, -5]), 46, 52, { tr: "barrido" }),
   // mastica, se duerme y vuelve a subir (una sola toma que se aleja)
-  TT("chew", 0, [0, 19, -56], [6, 14, -30], BOCAM(), CARAM([0, 6, 0]), 54, 58),
+  TT("chew", 0, [0, 19, -56], [1.5, 14, -30], BOCAM(), CARAM([0, 6, 0]), 54, 58),
   // Ollie le sonríe → la montaña le devuelve la sonrisa → loop
-  TT("smiled", 0, FRC2("TIB", 4.6, .7, .1), FRC2("TIB", 2.7, .3, .1), HD2("TIB", -.25), HD2("TIB", -.2), 56, 48),
+  OR("smiled", 0, PIE(TIB), -.9, -.15, 5.5, 3.4, 1.7, 1.45, HD2("TIB", -.25), HD2("TIB", -.2), 56, 48),
   TT("back", 0, [3, 1.4, 28], [1.4, 1.6, 20], BOCAM([0, 6, 0]), BOCAM([0, 3, 0]), 56, 48, { tr: "barrido" }),
-  TT("end", 0, [5, 1.6, 46], [2.4, 1.7, 30], BOCAM([0, 9, 0]), BOCAM([0, 5, 0]), 60, 52),
+  TT("end", 0, [2.4, 1.6, 46], [1.4, 1.7, 30], BOCAM([0, 9, 0]), BOCAM([0, 5, 0]), 60, 52),
 ];
 const RUTA_DE = {}; ORDEN.forEach((n, L) => { RUTAS.forEach((R, i) => { if (R.some(p => p._n === n)) RUTA_DE[L] = i }) });
 const SHOTS = Object.fromEntries(ORDEN.map((n, i) => [i, [sh(0, [0, 10, 40], [0, 10, 40], [0, 0, 0], null, 50)]]));
@@ -4493,7 +4495,8 @@ if (typeof RUTAS !== "undefined") window.SUBF = t => { const RS = rutasPrep(); f
 // lugar, corte. La escena define `TOMASV = [{ t: () => s, p0, p1, l0, l1, f0, f1, tr }]` (p/l pueden ser funciones).
 const camV = (T, u) => { const e = (.75 * u + .55 * (1 - Math.cos(Math.PI * u)) / Math.PI) / (.75 + 1.1 / Math.PI);
   const p0 = V_(...val(T.p0, u)), p1 = V_(...val(T.p1 ?? T.p0, u)), l0 = V_(...val(T.l0, u)), l1 = V_(...val(T.l1 ?? T.l0, u));
-  const mid = p0.clone().lerp(p1, .5).add(V_(0, T.arco ?? 0, 0)), p = p0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(p1.clone().multiplyScalar(e * e));
+  let p; if (T.orb) { const O = T.orb, c = V_(...val(O.c, u)), a = lerp(O.a0, O.a1, e), r = lerp(O.r0, O.r1 ?? O.r0, e), h = lerp(O.h0, O.h1 ?? O.h0, e); p = V_(c.x + Math.sin(a) * r, c.y + h, c.z + Math.cos(a) * r) }   // órbita alrededor del sujeto
+  else { const mid = p0.clone().lerp(p1, .5).add(V_(0, T.arco ?? 0, 0)); p = p0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(p1.clone().multiplyScalar(e * e)) }
   return { p, l: l0.lerp(l1, e), f: lerp(T.f0 ?? 55, T.f1 ?? T.f0 ?? 55, e) } };
 let TV_CACHE = null;
 const tomasV = () => TV_CACHE ||= TOMASV.map(T => ({ ...T, a: T.t() })).sort((x, y) => x.a - y.a).map((T, i, A) => ({ ...T, b: A[i + 1]?.a ?? DUR }));
@@ -4576,6 +4579,18 @@ function setScene(t) {
   if (window.CAM_L) { const l = new THREE.Vector3(...window.CAM_L), dv = l.clone().sub(cam.position).setY(0).normalize(), rim = l.clone().addScaledVector(dv, 1.8).add(new THREE.Vector3(0, 1.1, 0)); LX = [[rim.toArray(), 2.4, "#ffe2b8", 7], ...LX] }   // contraluz cálido de sol
   lights(LX);
 }
+// ---------- chequeo de choques (dueño, 29-nov-2026: «la cámara atraviesa las estructuras»): recorre cada toma cuadro a
+// cuadro y avisa si la cámara entra en la huella de una casa (alto supuesto 16 m, campanario 24) o queda bajo el piso.
+const dentroRect = (R, x, z, m = .5) => { const c = Math.cos(-(R.ry || 0)), s = Math.sin(-(R.ry || 0)), dx = x - R.x, dz = z - R.z, lx = dx * c - dz * s, lz = dx * s + dz * c; return Math.abs(lx) < R.w / 2 + m && Math.abs(lz) < R.d / 2 + m };
+window.CHEQUEO = () => { const TS = tomasV(), malas = [];
+  TS.forEach((T, i) => { const pasos = Math.max(12, Math.round((T.b - T.a) * 30)); let peor = null;
+    for (let j = 0; j <= pasos; j++) { const u = j / pasos, t = Math.min(DUR - .01, T.a + u * (T.b - T.a)); setScene(t); const p = camV(T, u).p;
+      const piso = PISO(p.x, p.z); if (p.y < piso + .3) { peor = peor || { u: +u.toFixed(2), que: "bajo el piso", p: p.toArray().map(v => +v.toFixed(1)) }; continue }
+      const gente = ALL.find(k => k.g.visible && Math.hypot(k.g.position.x - p.x, k.g.position.z - p.z) < .75 && p.y < k.g.position.y + 2.4); if (gente) { peor = peor || { u: +u.toFixed(2), que: "adentro de un personaje", p: p.toArray().map(v => +v.toFixed(1)) }; continue }
+      for (const R of RECTS) { if (R.monte) continue; const alto = R.alto ?? (R.w * R.d < 4 ? 4 : R.w * R.d > 120 ? 24 : 16); if (p.y - piso < alto && dentroRect(R, p.x, p.z)) { peor = peor || { u: +u.toFixed(2), que: "adentro de una casa", rect: [R.x, R.z, R.w, R.d].map(v => +(+v).toFixed(1)), p: p.toArray().map(v => +v.toFixed(1)) }; break } } }
+    if (peor) malas.push({ toma: i, frase: ORDEN[lineAt(T.a + .01)], ...peor }) });
+  return malas };
+if (QS.has("chequeo")) window.MAPA = () => window.CHEQUEO();
 
 
 // ---------- capa 2D: color ocre por escena, viñeta y subtítulos estilo Volze (una palabra, minúscula, amarillo, contorno negro grueso, 75 % del alto)
