@@ -149,6 +149,9 @@ adentro, todo lo rojo que se llevó y Mr. Pike vivo comiendo una manzana. Giro: 
 see someone». Salen con manzanas, pintan el pueblo de rojo, el plato de Mrs. Pike se usa; loop: «that's why, today, it
 lifted its head out of the pond». 22 frases, 253 palabras, 54 s, 259 palabras por minuto. Primer video entero con la
 cámara «llega» con pasadas (36 planos, sin cortes salvo la entrada a la cueva y la salida por la boca).
+Subido público a RobloxStories (29-nov-2026): https://youtube.com/shorts/cB5K_JG1o8s — **medir a las 48 h**.
+Dato al subirlo: «We Pay The Mountain In Teeth» (el primero con «Romper el techo», 40 s) iba en 1,2 K vistas con
+**97 % de promedio visto** a las 17 h (los anteriores largos: 33–50 %).
 Construido con tres agentes (rana + cueva, pueblo gris/rojo, elenco) sobre copias en `_taller/` con `BRIEF.md`. Lecciones:
 - Con pasadas, más de ≈ 1 plano cada 1,4 s deja la mitad del video en viaje borroso: ≈ 1–2 planos por frase y pasadas de
   0,55–1,4 s (≤ 50 % del plano).
