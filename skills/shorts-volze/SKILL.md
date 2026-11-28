@@ -124,6 +124,30 @@ anotarlo acá con la fecha, en la misma conversación, y copiar la skill a `~/.c
   - El villano tiene un **motivo entendible** (miedo, deuda, amor torcido), no solo maldad.
   - Revisar el guion contra esta lista antes de grabar la voz; si suena a «regla + cartel + villano + sube + giro» igual
     que el anterior, cambiar al menos dos piezas.
+- **CÁMARA «LLEGA» CON PASADAS (29-nov-2026, APROBADA por el dueño después de 4 pruebas de 20 s; MANDA sobre la cámara
+  de abajo)**. Lo que rechazó en el camino: campana suave y pareja («muy regular»), tomas que atraviesan casas («que se
+  mueva alrededor, no por adentro»), cortes (pidió «sacá todos los cortes, que sea todo transiciones») y vuelos de
+  0,3–0,8 s con mucho desenfoque («son transiciones, no pasadas»). Medido a 30 fps en los 10 más vistos de Volze:
+  pasadas de 0,5–1,4 s (mediana 0,6, hasta 3 s), ≈ 23 por minuto; entre pasadas la cámara sigue a ≈ 55 % del ancho/s;
+  luz: brillo ≈ .49, negros ≈ 2 %, calidez R−B ≈ .12. Reglas:
+  1. **Tabla de planos primero**: un plano por cada cosa que la voz nombra (≈ 2 por frase), anclado a la PALABRA.
+     Escribirla como comentario arriba de `TOMASV` y recién después programarla.
+  2. **Cada plano tiene tres tiempos**: (a) **pasada** desde donde terminó el plano anterior hasta lo nombrado, sin corte,
+     legible, duración = clamp(0,7 + distancia/75, 0,7, 2,6) s, arranca 0,75 × duración antes de la palabra, pico de
+     velocidad al ≈ 38 % y frenada larga, la mirada llega al sujeto al 50–65 % del viaje, arco hacia arriba
+     clamp(0,12·d, 2, 18) m para pasar sobre los techos, obturador corto (.3); (b) **zoom**: llega cerca (cabeza y torso
+     a 2–3 m, FOV 38–44; criatura gigante a 110–150 m, FOV 34–40) con un rebote chico (0,95·r que se acomoda en 0,18 s);
+     (c) **mientras se habla de eso**: o lo RODEA (0,5–0,9 rad, radio fijo, FOV +7°) o se ALEJA (1,5× el radio, FOV
+     fijo, giro ≤ 0,3 rad), alternando A/B y alternando el lado de llegada. El tamaño del sujeto cambia ≤ 1,6×.
+  3. **Barrido de 0,3 s** solo entre cosas a menos de 8 m. Ningún corte duro (solo el primer plano entra con `de`).
+  4. **Encuadres**: nada tapando al sujeto en primer plano (brazos de otro personaje, cuerpos): si dos personajes están
+     juntos, encuadrar a los dos de frente o desde arriba (h 1,3–1,9 m); objetos chicos (pinza, bolsa) se muestran en la
+     mano con la cara, en picado, nunca el objeto solo llenando la pantalla.
+  5. **Chequeo obligatorio antes de renderizar**: `QUERY="provisoria&chequeo" node render-gpu.mjs mapa` → `salida/mapa.json`
+     tiene que dar `[]` (recorre cada plano a 90 muestras/s contra casas, piso y personajes).
+  6. **Motor**: `camB`, `prepPoses` (`POSES`), `SHUTF` en `videos/montana/partes/_camara_vuelo.js`, y la tabla `LL(frase,
+     palabra, centro, {a0, a1, r0, r1, h0, h1, fz, f1, sw, arco})` + `CHEQUEO` en `videos/montana/partes/_escenas_tej.js`.
+     Copiarlos al empezar un video. Charcos de día: color `#8fb2d4`, sin envMap de noche (los negros parecían agujeros).
 - **Cámara con movimientos reales, como Volze (28-nov-2026; manda sobre «barrido por defecto» y sobre la tabla de
   transiciones)**: el dueño dijo que nuestras transiciones «están buenas, pero no son lo que busco». Mirado cuadro a
   cuadro (`rec03 @ 20–28`, `rec01 @ 3–11`): la cámara de Volze es **un recorrido físico con motivo**, no una serie de
