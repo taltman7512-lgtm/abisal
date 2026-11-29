@@ -22,9 +22,10 @@ anotarlo acá con la fecha, en la misma conversación, y copiar la skill a `~/.c
   criatura a plena luz, avatares que se reconocen como Roblox); los nuestros de noche gris-azul con niebla se leen mal.
   Reglas nuevas para los próximos videos:
   1. **Duración 45–70 s** (≈ 200–300 palabras). Reemplaza «sin límite de duración» hasta que el promedio visto pase el
-     70 % en 3 videos seguidos; ahí se puede volver a alargar de a poco. **Excepción pedida por el dueño (29-nov-2026):
-     «hacé uno largo de terror»** → cuando pida uno largo, 105–130 s (≈ 470–560 palabras), con giro o escalada cada 5–8 s
-     igual. (Dato: el primero corto, «We Pay The Mountain In Teeth», 40 s, dio 97 % de promedio visto.)
+     70 % en 3 videos seguidos; ahí se puede volver a alargar de a poco. **Desde el 29-nov-2026 el dueño fija 50–60 s
+     (≈ 220–260 palabras a 260 por minuto)**: probó uno largo de terror («Never Leave Your Shoes Outside», 112 s) y «no le
+     fue muy bien y es largo». No volver a hacer largos salvo que lo pida de nuevo. (Dato: el primero corto, «We Pay The
+     Mountain In Teeth», 40 s, dio 97 % de promedio visto.)
   2. **Segundo 0**: la criatura (o lo raro y gigante) A PLENA LUZ junto al protagonista, con la amenaza ya ocurriendo.
      Nunca abrir con una calle, un paisaje o algo oscuro.
   3. **Luz y paleta**: de día o atardecer dorado, colores saturados, sin niebla espesa; la criatura contrasta con el
