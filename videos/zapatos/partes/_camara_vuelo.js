@@ -56,8 +56,8 @@ let POSES = null, PREP = false;
 function prepPoses() { const TS = tomasV(); PREP = true; POSES = [];
   TS.forEach((T, i) => { const prev = TS[i - 1];
     if (prev && T.beat && !T.de) { setScene(T.a + .002); T.cIni = V_(...val(T.c, 0)); T.relIni = T.rel ? T.rel.g.rotation.y : 0; const ini = camB({ ...T, lld: 1e-6 }, 1e-5).p; setScene(prev.b - .002); const d = camV(prev, 1).p.distanceTo(ini);
-      T.dist = d; T.latigo = d < 8; T.lld = T.latigo ? .32 : Math.min(1.4, Math.max(.55, .55 + d / 160));   // Fable: 10 m → 0,83 s, 60 m → 1,5 s, 150 m → 2,6 s
-      T.a = Math.max(prev.a + .7, T.a - (T.latigo ? .15 : (T.pre ?? .75) * T.lld)); prev.b = T.a; T.lld = Math.min(T.lld, (T.b - T.a) * .5) }
+      T.dist = d; T.latigo = d < 8; if (d > 70) { const pp = camV(prev, 1).p; T.desde = ini.clone().add(pp.clone().sub(ini).setLength(22)); } const dv = T.desde ? 22 : d; T.lld = T.latigo ? .32 : Math.min(2.6, Math.max(.55, .55 + dv / 55));   // vuelos largos más lentos: a más de ≈ 60 m/s parecían teletransportes   // Fable: 10 m → 0,83 s, 60 m → 1,5 s, 150 m → 2,6 s
+      T.a = Math.max(prev.a + .7, T.a - (T.latigo ? .15 : (T.pre ?? .75) * T.lld)); prev.b = T.a; T.lld = Math.min(T.lld, (T.b - T.a) * .7) }
     else if (T.beat) T.lld = Math.min(.5, Math.max(.28, .28 + .1 * (T.b - T.a - 1.2)), (T.b - T.a) * .25);
     if (prev) { setScene(prev.b - .002); POSES[i - 1] = camV(prev, 1) } });
   const U = TS[TS.length - 1]; setScene(U.b - .002); POSES[TS.length - 1] = camV(U, 1);
@@ -66,7 +66,7 @@ const camB = (T, u) => { const D = T.b - T.a, tt = u * D, ll = T.lld ?? T.ll ?? 
   const orb = (v, da = 0, kr = 1, dh = 0) => { const e = v * .6 + v * v * (3 - 2 * v) * .4, a = lerp(T.a0, T.a1 ?? T.a0, e) + da + (T.rel ? (tt < ll && T.relIni != null && !T.de ? T.relIni : T.rel.g.rotation.y) : 0), r = lerp(T.r0, T.r1 ?? T.r0, e) * kr, h = lerp(T.h0, T.h1 ?? T.h0, e) + dh; return V_(C.x + Math.sin(a) * r, C.y + h, C.z + Math.cos(a) * r) };
   if (tt >= ll) { const v = (tt - ll) / Math.max(.05, D - ll), s = Math.min(1, (tt - ll) / .18), k = .95 + .05 * s * s * (3 - 2 * s); return { p: orb(v, 0, k), l: L, f: lerp(T.fz ?? 40, T.f1 ?? 52, v * v * (3 - 2 * v)) - 1.6 * (1 - s) } }
   const x = tt / ll, P1 = orb(0, 0, .95), VIAJE = !T.de && !T.latigo && POSES && POSES[T.i - 1], e = VIAJE ? .85 * (1 - Math.cos(Math.PI * Math.pow(x, .75))) / 2 + .15 * x : 1 - Math.pow(1 - x, 3.2);
-  const PV = !T.de && POSES && POSES[T.i - 1], P0 = T.de ? V_(...val(T.de, 0)) : PV ? PV.p.clone() : orb(0, T.sw ?? .45, T.kr ?? 2.2, T.dh ?? T.r0 * .3);
+  const PV = !T.de && POSES && POSES[T.i - 1], P0 = T.de ? V_(...val(T.de, 0)) : T.desde ? T.desde.clone() : PV ? PV.p.clone() : orb(0, T.sw ?? .45, T.kr ?? 2.2, T.dh ?? T.r0 * .3);
   const mid = P0.clone().lerp(P1, .5).add(V_(0, T.arco ?? ((d => Math.max(Math.min(26, Math.max(3, d * .15)), d > 60 ? 2 * (25 - (P0.y + P1.y) / 2) : 0))(P0.distanceTo(P1))), 0)), p = P0.clone().multiplyScalar((1 - e) * (1 - e)).add(mid.multiplyScalar(2 * e * (1 - e))).add(P1.clone().multiplyScalar(e * e));
   const L0 = T.del ? V_(...val(T.del, 0)) : PV ? PV.l.clone() : L.clone(), el = VIAJE ? (q => q * q * (3 - 2 * q))(Math.min(1, x / (ll < 1 ? .5 : .65))) : 1 - Math.pow(1 - Math.min(1, x * 1.5), 3);
   return { p, l: L0.lerp(L, el), f: lerp(T.fd ?? (PV ? PV.f : (T.fz ?? 40) + 16), (T.fz ?? 40) - 1.6, e) } };

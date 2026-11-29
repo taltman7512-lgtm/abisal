@@ -196,3 +196,16 @@ de Gable `_brindle.js`, elenco con Tuck y Gable). Lecciones:
 - Personajes que miran hacia una pared obligan a la cámara a meterse en la pared: girarlos hacia donde está la cámara.
 - El revisor encontró en la primera vuelta 5 problemas altos (ventana sin piernas, taller con un solo plano y Tuck sin
   cara, Mia sin zapatos en «landed», Gable de espaldas, cuarto vacío): corregidos con la segunda tabla de planos.
+- **Revisión del dueño (30-nov-2026): «arreglá bugs, teletransportaciones; agrandá el techo de la casa del abuelo; sacá
+  tantos primeros planos; que cuando el monstruo agarra los zapatos los agarre, no que desaparezcan»**. Se hizo:
+  - Detector de teletransportes (`?tele` en `_escenas_tej.js`, cuadro a cuadro a 30/s): personaje que salta > 0,45 m o
+    criatura > 1,5 m entre dos cuadros estando a la vista, y cámara que salta > 2,5 m sin ser un corte buscado. Bajó de
+    153 avisos a 16 (los que quedan son cortes a interiores y entradas de vuelos largos).
+  - Causas: la criatura cambiaba de lugar entre frases (ahora camina de una posición a la siguiente), el paso se
+    reiniciaba en cada frase (`CAM.caminar(t, …)` con el reloj del video, no `lt`), la cámara seguía al zapato de la
+    pierna que se balancea (ahora sigue la raíz, `CWR`), y vuelos de 100–200 m en 1,5 s (ahora, a más de 70 m, entran
+    con un empuje corto de 22 m: `T.desde`).
+  - Lo que se agarra no desaparece: queda en la mano (`CAM.manoW`) mientras la mano lo sube hasta la pierna y recién
+    ahí aparece cosido.
+  - Primeros planos: los planos de personajes nunca a menos de 3,6 m ni con FOV < 46 (regla en `TOMASV.forEach`).
+  - Techo del fondo del taller de 4,2 a 6,5 m, lámparas más altas (también quemaban la cara de Tuck).

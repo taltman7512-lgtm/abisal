@@ -384,7 +384,7 @@ function PZ_tablas(u = 0) { const N = PZ_TABLAS.length; PZ_TABLAS.forEach((T, i)
 function PZ_escalera(on = true) { PZ_reg(); PZ_ESCALERA.visible = !!on; PZ_luzSet("escalera", on); return PZ_ESCALERA }
 
 // ---------- 3c. EL FONDO DEL TALLER (10 × 7 m, techo 4,2): lugar libre para los dos zapatos gigantes, el banco largo contra la pared norte
-const PZ_FON = { x0: -625, x1: -615, z0: 36.5, z1: 43.5, H: 4.2, zapatos: [[-620, 39.7], [-620, 42.2]], banco: [-620, 37.05, .92] };
+const PZ_FON = { x0: -625, x1: -615, z0: 36.5, z1: 43.5, H: 6.5, zapatos: [[-620, 39.7], [-620, 42.2]], banco: [-620, 37.05, .92] };
 const PZ_FONDO = (() => { const G = new THREE.Group(), L = lote(), r = rng(8920), F = PZ_FON; scene.add(G);
   PZ_caja(L, F.x0, F.x1, F.z0, F.z1, F.H, "ladrillo", { piso: "pisoO", escala: 2.2 });
   // el banco largo (3,2 m) contra la pared norte, con cajones abiertos, cueros, herramientas, carreteles de hilo grueso y velas
@@ -401,14 +401,14 @@ const PZ_FONDO = (() => { const G = new THREE.Group(), L = lote(), r = rng(8920)
     for (let k = 0; k < 8; k++) { const hx = bx - 1.15 + k * .33; L.add("maderaC", new THREE.SphereGeometry(.028, 8, 6), TM(hx, 2.22, z + .04, 0, 0, 0, 1, 1.3, 1)); L.add("acero", new THREE.CylinderGeometry(.005, .002, .16, 5), TM(hx, 2.12, z + .04)) } }
   // cueros colgados en la pared oeste, rollos de cuero en el rincón, estante con hormas en la pared sur
   for (let k = 0; k < 4; k++) L.add("cueroH", new THREE.PlaneGeometry(1.2, 1.5), TM(F.x0 + .05, 2.2 + (k % 2) * .15, F.z0 + 1.2 + k * 1.45, 0, Math.PI / 2, (r() - .5) * .2));
-  L.add("maderaO", new THREE.BoxGeometry(.06, .06, 6.2), TM(F.x0 + .08, 3.0, (F.z0 + F.z1) / 2));
+  L.add("maderaO", new THREE.BoxGeometry(.06, .06, 6.2), TM(F.x0 + .08, 3.0, (F.z0 + F.z1) / 2)); for (let k = 0; k < 5; k++) L.add("maderaO", new THREE.BoxGeometry(10, .26, .22), TM(-620, F.H - .14, F.z0 + .8 + k * 1.5));
   for (let k = 0; k < 5; k++) L.add(["c0", "c3", "c1", "c11", "c4"][k], new THREE.CylinderGeometry(.13, .13, 1.1, 14), TM(F.x1 - .3 - (k % 3) * .28, .13 + (k > 2 ? .24 : 0), F.z1 - .9 + (k > 2 ? .1 : 0), 0, 0, Math.PI / 2));
   { const z = F.z1 - .2; for (const y of [1.2, 1.7]) { L.add("madera", RB1(2.4, .04, .3, .01), TM(-617.6, y, z)); for (let k = 0; k < 6; k++) PZ_zap(L, TM(-618.6 + k * .4, y + .02, z, 0, Math.PI + (r() - .5) * .2, 0, .22, .2, .24), "zapato", "horma", "horma") } }
   // la puerta al frente del taller (pared este), cerrada, con una cortina
   { const z = 38.2; L.add("maderaO", RB1(.08, 2.1, 1.0, .01), TM(F.x1 - .04, 1.05, z)); for (const s of [-1, 1]) L.add("maderaO", new THREE.BoxGeometry(.12, 2.25, .12), TM(F.x1 - .06, 1.12, z + s * .56)); L.add("maderaO", new THREE.BoxGeometry(.12, .12, 1.24), TM(F.x1 - .06, 2.25, z)) }
   // luces: tres lámparas colgadas (dos sobre el lugar de los zapatos y una sobre el banco), velas en el banco
-  const luces = [PZ_lamparaColgada(L, -621.6, 3.05, 41.0, F.H), PZ_lamparaColgada(L, -618.4, 3.05, 41.0, F.H), PZ_lamparaColgada(L, F.banco[0], 2.6, F.banco[1] + .2, F.H), { p: [F.banco[0] - 1.35, F.banco[2], F.banco[1] - .2], h: .16 }, { p: [F.banco[0] + 1.3, F.banco[2], F.banco[1] + .1], h: .1 }];
-  PZ_velas(G, luces); PZ_luces("fondo", [[-621.6, 2.8, 41.0, 3.4, "#ffc078", 11], [-618.4, 2.8, 41.0, 3.4, "#ffc078", 11], [F.banco[0], 2.3, F.banco[1] + .5, 3.0, "#ffb468", 8], [-623.8, 2.4, 38.0, 1.6, "#ffb060", 7]]);
+  const luces = [PZ_lamparaColgada(L, -621.6, 4.4, 41.0, F.H), PZ_lamparaColgada(L, -618.4, 4.4, 41.0, F.H), PZ_lamparaColgada(L, F.banco[0], 3.9, F.banco[1] + .2, F.H), { p: [F.banco[0] - 1.35, F.banco[2], F.banco[1] - .2], h: .16 }, { p: [F.banco[0] + 1.3, F.banco[2], F.banco[1] + .1], h: .1 }];
+  PZ_velas(G, luces); PZ_luces("fondo", [[-621.6, 4.1, 41.0, 3.8, "#ffc078", 13], [-618.4, 4.1, 41.0, 3.8, "#ffc078", 13], [F.banco[0], 3.6, F.banco[1] + .5, 3.0, "#ffb468", 9], [-623.8, 2.4, 38.0, 1.6, "#ffb060", 7]]);
   PZ_fin(L, G); G.visible = false; return G })();
 function PZ_taller(on = true) { PZ_reg(); PZ_FONDO.visible = !!on; PZ_luzSet("fondo", on); return PZ_FONDO }
 

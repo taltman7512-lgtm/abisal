@@ -36,6 +36,7 @@ const PUNTA = (dy = 0) => () => add(RANA.lenguaPunto(1), [0, dy, 0]);
 const DEN = (f, o = [0, 0, 0]) => () => add(RANA_DENTRO[f](), o);
 // TABLA DE PLANOS «Never Leave Your Shoes Outside» (cámara «llega» con pasadas). VTT = plano fijo de un interior que empuja
 // despacio (los interiores lejanos entran con corte: cambio de lugar). dentro: 1 = el plano está adentro de una casa real.
+const CWR = (o = [0, 6, 0]) => () => add(CAM.G.position.toArray(), o);
 const CW = (f, a, o) => () => typeof a === "string" ? add(CAM[f](a), o || [0, 0, 0]) : add(CAM[f](), a || [0, 0, 0]);
 const PZW = (f, a, o = [0, 0, 0]) => () => add(a === undefined ? PZ[f]() : PZ[f](a), o);
 const VTT = (n, w, g, o = {}) => { const v = () => PZ[g](), q = (k, i) => () => { const V = v(); return i ? [V[3], V[4], V[5]] : [V[0] + (V[3] - V[0]) * k, V[1] + (V[4] - V[1]) * k, V[2] + (V[5] - V[2]) * k] };
@@ -44,7 +45,7 @@ const TOMASV = [
   // «Something TALL is wearing my sister's shoes» — desde los chicos en la calle, la criatura enorme viniendo
   LL("open", 1, CW("cabezaW", [0, -4, 0]), { a0: .02, a1: .05, r0: 46, h0: -15, h1: -14.5, fz: 40, f1: 46, de: [-3.2, 1.6, 21], fd: 58 }),
   // «my SISTER'S shoes» — los zapatitos azules cosidos en la pierna
-  LL("open", 5, CW("zapatosNiniaW"), { a0: .7, a1: 1.2, r0: 4, h0: .5, h1: .9, fz: 40, f1: 47 }),
+  LL("open", 5, CWR([0, 6.5, 0]), { a0: .55, a1: .8, r0: 9, h0: 0, h1: .5, fz: 44, f1: 50 }),
   // «In BRINDLEMOOR» — el pueblo de noche desde arriba
   LL("rule", 1, [0, 0, -10], { a0: .3, a1: .2, r0: 46, r1: 64, h0: 36, h1: 44, fz: 50, f1: 50 }),
   // «Not on the PORCH» — un porche vacío
@@ -72,7 +73,7 @@ const TOMASV = [
   // «MINE smell terrible» — la almohada levantada
   VTT("pillow", 12, "camCuarto", { dentro: 1, k: .45 }),
   // «GRANDPA TUCK is the town cobbler» — Tuck en su mesa
-  LL("tuck", 0, () => add(headW(PAPA).toArray(), [0, -.4, 0]), { rel: PAPA, a0: .5, a1: -.2, r0: 2.8, h0: .3, h1: .5, fz: 42, f1: 49, dentro: 1, de: () => { const V = PZ.camTaller(); return [V[0], V[1], V[2]] }, fd: 56 }),
+  VTT("tuck", 0, "camTaller", { de: 1, dentro: 1, k: .2 }),
   // «He keeps them in the BACK» — los zapatos gigantes en el fondo
   VTT("big", 11, "camFondo", { de: 1 }),
   // «My sister MIA is six»
@@ -87,7 +88,7 @@ const TOMASV = [
   // «the street LAMPS flickered»
   LL("midnight", 4, [3.6, 3.4, 4], { a0: -.5, a1: -.2, r0: 6, h0: -.8, h1: -.4, fz: 46, f1: 53 }),
   // «CLACK. Clack. Clack» — los pies llenos de zapatos golpeando la calle
-  LL("clack", 4, CW("pieW", "der", [0, 1.5, 0]), { a0: .25, a1: .1, r0: 8, r1: 12, h0: .5, h1: 1, fz: 46, f1: 46 }),
+  LL("clack", 4, CWR([0, 2, 0]), { a0: .25, a1: .1, r0: 9, r1: 13, h0: .5, h1: 1, fz: 46, f1: 46 }),
   // «I looked out the WINDOW» — desde la calle entra por la ventana del cuarto
   LL("window", 1, () => add(headW(ME).toArray(), [0, -.3, 0]), { rel: ME, a0: Math.PI - .8, a1: Math.PI - .55, r0: 2.4, h0: .25, h1: .35, fz: 46, f1: 52, dentro: 1, de: () => add(headW(ME).toArray(), [-2.4, .5, -1.4]), fd: 56 }),
   // «Its LEGS went past the glass» — mirando afuera por la ventana
@@ -124,7 +125,7 @@ const TOMASV = [
   LL("again", 0, [3.6, 3.4, 4], { a0: -.3, a1: -.05, r0: 6, h0: -.8, h1: -.4, fz: 46, f1: 53, de: [2.5, 2.6, 24], fd: 56 }),
   // «It was COMING up our street. In Mia's tiny SHOES»
   LL("coming", 5, CW("cabezaW", [0, -6, 0]), { a0: .05, a1: .02, r0: 40, r1: 52, h0: -12, h1: -10, fz: 44, f1: 44 }),
-  LL("coming", 11, CW("zapatosNiniaW"), { a0: .4, a1: .5, r0: 6, h0: -.5, h1: -.3, fz: 42, f1: 46 }),
+  LL("coming", 11, CWR([0, 6.5, 0]), { a0: .45, a1: .6, r0: 9, h0: -1, h1: -.6, fz: 44, f1: 48 }),
   // «We DRAGGED the giant shoes onto our porch»
   LL("place", 1, [1.2, 1.2, 18.2], { a0: .25, a1: .1, r0: 7, h0: 1.4, h1: 1.8, fz: 48, f1: 54 }),
   // «It STOPPED. It looked down at them»
@@ -140,7 +141,7 @@ const TOMASV = [
   // «Mia's little blue shoes LANDED right at her feet»
   LL("landed", 2, [-2.4, .8, 19.6], { arco: 0, a0: .25, a1: -.1, r0: 2.6, h0: -.35, h1: -.2, fz: 52, f1: 56 }),
   // «walked back into the HILLS. Quietly»
-  LL("walk", 5, CW("cabezaW", [0, -8, 0]), { de: [-.5, 4, 27], fd: 56, a0: Math.PI + .05, a1: Math.PI, r0: 30, r1: 45, h0: -10, h1: -6, fz: 44, f1: 44 }),
+  LL("walk", 5, CWR([0, 11, 0]), { a0: .04, a1: .02, r0: 20, r1: 30, h0: -5, h1: -3, fz: 46, f1: 46 }),
   // «Mr. Gable KNOCKED on his own front door. Barefoot»
   LL("knock", 0, [5.4, 1.1, 14.87], { a0: -.45, a1: -.6, r0: 3.6, h0: .4, h1: .6, fz: 48, f1: 54, de: [2, 2.4, 22], fd: 56 }),
   LL("knock", 11, () => add(ELR.GABLE.g.position.toArray(), [0, .4, 0]), { a0: -.75, a1: -.65, r0: 2.4, r1: 3.2, h0: .3, h1: .5, fz: 44, f1: 44 }),
@@ -150,6 +151,7 @@ const TOMASV = [
   LL("end", 2, HD2("MIA", -.3), { rel: TIB, de: [-.5, 2, 18], fd: 56, a0: -.5, a1: -.2, r0: 3, h0: .4, h1: .6, fz: 42, f1: 49 }),
   LL("end", 8, CW("cabezaW", [0, -4, 0]), { a0: .02, a1: .02, r0: 46, h0: -14.5, h1: -14.5, fz: 46, f1: 40 }),
 ];
+TOMASV.forEach(T => { if (T.beat && T.rel && T.r0 < 3.6) { const k = 3.6 / T.r0; T.r0 *= k; if (T.r1) T.r1 *= k } if (T.beat && T.rel && T.fz < 46) { T.f1 = (T.f1 ?? T.fz) + 46 - T.fz; T.fz = 46 } });
 const RUTA_DE = {}; ORDEN.forEach((n, L) => { RUTAS.forEach((R, i) => { if (R.some(p => p._n === n)) RUTA_DE[L] = i }) });
 const SHOTS = Object.fromEntries(ORDEN.map((n, i) => [i, [sh(0, [0, 10, 40], [0, 10, 40], [0, 0, 0], null, 50)]]));
 const propMano = (obj, k, dy = -.15) => { k.g.updateMatrixWorld(true); const p = k.handR.getWorldPosition(new THREE.Vector3()); obj.position.set(p.x, p.y + dy, p.z); obj.visible = true };
@@ -181,7 +183,7 @@ function setScene(t) {
   const chicosCalle = (caraT = "scared", caraM = "scared", z0 = 12.6) => { mira(ME, -3.6, z0 + 1.5, 0, -60, caraT); mira(TIB, -3.2, z0, 0, -60, caraM); ELR.descalza(TIB, true) };
   const noche = (k = 1) => { setEnv(QS.get("env") || "noche"); ambiente(t); PZ.faroles(k, t) };
   const dia = () => { setEnv("amanecer"); ambiente(t); PZ.faroles(0, t) }, adentro = () => { setEnv("interior"); ambiente(t); PZ.faroles(1, t) };
-  const anda = (x, z0, vel, ry = 0, ninia = false) => { const z = z0 + (ry === 0 ? 1 : -1) * vel * lt; CAM.poner(x, z, ry); CAM.caminar(lt, vel); if (ninia) CAM.zapatosNinia(true); return z };
+  const anda = (x, z0, vel, ry = 0, ninia = false) => { const z = z0 + (ry === 0 ? 1 : -1) * vel * lt; CAM.poner(x, z, ry); CAM.caminar(t, vel); if (ninia) CAM.zapatosNinia(true); return z };
   const GIG = [-.4, 13.6];   // donde quedan los zapatos gigantes, en la calle frente al porche (la criatura se para ahí)
   const flick = 1 - .55 * Math.max(0, Math.sin(t * 23) * Math.sin(t * 7.3));
   noche(1);
@@ -191,21 +193,24 @@ function setScene(t) {
     case "comes": { anda(1, -168, 2.2, 0); CAM.mirar([0, 3, 16], .4); break }
     case "look": { CAM.poner(3, -70, 0); CAM.mirar([0, 3, 16], .5); break }
     case "sews": { CAM.poner(1.6, 3, 0); const zp = [5.5, CAM_PISO(5.5, 7.8) + .01, 7.8]; const u = P(lt, .1, dW(6)); const h = CAM.mano("der", zp, Math.min(1, u * 1.05));
-      ZP_OTRO.visible = true; if (u < .95) ZP_OTRO.position.set(...zp); else ZP_OTRO.position.set(h[0], h[1] - .15, h[2]); if (lt > dW(7)) { CAM.coser(t, 1); ZP_OTRO.visible = false } break }
-    case "bed": { if (lt > dW(9)) { PZ.cuarto(true); const c = PZ.camaW(0), c1 = PZ.camaW(1); enAire(ME, c, Math.PI / 2); ELR.dormido(ME, t); setFace(ME, "dormido"); enAire(TIB, c1, Math.PI / 2); ELR.dormido(TIB, t); setFace(TIB, "dormido") } CAM.poner(-1.6, 14, -Math.PI / 2); CAM.agacharse(.75 * P(lt, 0, len)); CAM.mirar([-8, 4, 14], 1); break }
+      ZP_OTRO.visible = true; if (u < .95) ZP_OTRO.position.set(...zp); else ZP_OTRO.position.set(h[0], h[1] - .15, h[2]); if (lt > dW(7)) { CAM.coser(t, 1); const h = CAM.manoW("der"); ZP_OTRO.position.set(h[0], h[1] - .15, h[2]) } break }
+    case "bed": { const ub = P(lt, 0, dW(9)); if (lt > dW(9)) { PZ.cuarto(true); const c = PZ.camaW(0), c1 = PZ.camaW(1); enAire(ME, c, Math.PI / 2); ELR.dormido(ME, t); setFace(ME, "dormido"); enAire(TIB, c1, Math.PI / 2); ELR.dormido(TIB, t); setFace(TIB, "dormido") } if (ub < 1) { CAM.poner(1.6 - 3.2 * ub, 3 + 11 * ub, 0); CAM.caminar(t, 4.6) } else { CAM.poner(-1.6, 14, -Math.PI / 2); CAM.agacharse(.75 * P(lt, dW(9), len)) } CAM.mirar([-8, 4, 14], 1); break }
     case "gable": { dia(); POST.sepia = 1; mira(ELR.GABLE, 5.7, 14.87, 1, 14.87, "warm"); PZ.botasGable(true); break }
     case "stairs": { dia(); POST.sepia = 1; PZ.gable(true); break }
     case "pillow": { PZ.cuarto(true); const c = PZ.camaW(0); enAire(ME, c, Math.PI / 2); ELR.dormido(ME, t); setFace(ME, "dormido"); PZ.almohada(lt > dW(12) ? P(lt, dW(12), dW(12) + .6) : 0); const c1 = PZ.camaW(1); enAire(TIB, c1, Math.PI / 2); ELR.dormido(TIB, t); setFace(TIB, "dormido"); break }
-    case "tuck": { const p = PZ.tallerFrenteW(0); ponerP(PAPA, p[0], p[2], PZ.tallerFrenteRy ?? 0); ELR.cortarCuero(PAPA, t); setFace(PAPA, "tuck"); break }
+    case "tuck": { const V = PZ.camTaller(), b = [V[3], 0, V[5]], dx = b[0] - V[0], dz = b[2] - V[2], dl = Math.hypot(dx, dz), p = [b[0] + dx / dl * .85, 0, b[2] + dz / dl * .85]; ponerP(PAPA, p[0], p[2], ryA(p[0], p[2], V[0], V[2])); ELR.cortarCuero(PAPA, t); setFace(PAPA, "tuck"); break }
     case "big": { PZ.taller(true); const g = PZ.tallerFondoW(0); CAM.gigantes([g[0], g[1], g[2]], PZ.tallerFondoRy, .82); break }
-    case "mia": { mira(TIB, -3.6, 15.5, 2, 18, "happy"); if (lt > dW(8)) ELR.patear(TIB, P(lt, dW(8), dW(8) + .8), t); mira(ME, -5, 18.4, -3.6, 15.5, "warm"); break }
-    case "porch": { CAM.zapMia([PZ.porcheW()[0], PZ.porcheW()[1], PZ.porcheW()[2]], .6); mira(TIB, -3.5, 16.2, -1, 25, "happy"); ELR.descalza(TIB, true); if (lt < dW(4)) ELR.patear(TIB, .5 + .5 * P(lt, 0, dW(4)), t); break }
+    case "mia": { mira(TIB, -3.6, 17.2, 2, 19.5, "happy"); if (lt > dW(8)) ELR.patear(TIB, P(lt, dW(8), dW(8) + .8), t); mira(ME, -5.2, 19.6, -3.6, 17.2, "warm"); break }
+    case "porch": { CAM.zapMia([PZ.porcheW()[0], PZ.porcheW()[1], PZ.porcheW()[2]], .6); mira(TIB, -3.6, 17.2, 2, 19.5, "happy"); ELR.descalza(TIB, true); if (lt < dW(4)) ELR.patear(TIB, .5 + .5 * P(lt, 0, dW(4)), t); break }
     case "nobody": { CAM.zapMia(PZ.porcheW(), .6); const d = PZ.puertaW(); mira(MAMA, d[0] + .5, d[2] - .3 - .4 * P(lt, 0, len), d[0] - 1, d[2], "neutral"); mira(ME, d[0] + 1.6, d[2] + .5 - .4 * P(lt, 0, len), d[0] - 1, d[2], "neutral"); andar(MAMA, t); andar(ME, t + .3); break }
     case "midnight": { noche(flick); CAM.zapMia(PZ.porcheW(), .6); break }
-    case "clack": { noche(.8); CAM.zapMia(PZ.porcheW(), .6); anda(1.2, -40, 2.4, 0); break }
-    case "window": { PZ.cuarto(true); noche(.8); CAM.zapMia(PZ.porcheW(), .6); const v = PZ.ventanaPieW(); ponerP(ME, v[0], v[2] + .9, Math.PI / 2); ME.g.position.y = v[1]; ELR.mirarVentana(ME, t); setFace(ME, "terrified"); anda(1.3, 11, 2.2, 0); break }
-    case "hand": { noche(.8); CAM.poner(-.6, 6.5, 0); const pw = PZ.porcheW(), tg = [pw[0], pw[1] + .01, pw[2]], u = P(lt, .2, dW(12) + .3); const h = CAM.mano("der", tg, u); CAM.mirar(tg, 1); CAM.zapMia(u < .95 ? tg : [h[0], h[1] - .12, h[2]], .6); break }
-    case "sewn": { noche(.8); CAM.poner(-.6, 6.5, 0); CAM.coser(t, 1); CAM.zapatosNinia(true); CAM.mirar(CAM.zapatosNiniaW(), .8); break }
+    case "clack": { noche(.8); CAM.zapMia(PZ.porcheW(), .6); anda(1.3, 3.8, 2.4, 0); break }
+    case "window": { PZ.cuarto(true); noche(.8); CAM.zapMia(PZ.porcheW(), .6); const v = PZ.ventanaPieW(); ponerP(ME, v[0], v[2] + .9, Math.PI / 2); ME.g.position.y = v[1]; ELR.mirarVentana(ME, t); setFace(ME, "terrified"); anda(1.3, 11, 2.3, 0); break }
+    case "hand": { noche(.8); CAM.poner(-.4, 17.6, Math.PI); const pw = PZ.porcheW(), tg = [pw[0], pw[1] + .01, pw[2]], u = P(lt, .2, dW(12) + .3); const h = CAM.mano("der", tg, u); CAM.mirar(tg, 1); CAM.zapMia(u < .95 ? tg : [h[0], h[1] - .12, h[2]], .6); break }
+    case "sewn": { noche(.8); CAM.poner(-.4, 17.6, Math.PI); const pw = PZ.porcheW(), sube = eIO(P(lt, 0, 1.1));
+      if (sube < 1) { CAM.zapatosNinia(false); const tg = [pw[0] + (CAM.zapatosNiniaW()[0] - pw[0]) * sube, pw[1] + 1.2 + (CAM.zapatosNiniaW()[1] - pw[1] - 1.2) * sube, pw[2] + (CAM.zapatosNiniaW()[2] - pw[2]) * sube]; const h = CAM.mano("der", tg, 1); CAM.zapMia([h[0], h[1] - .12, h[2]], .6) }
+      else if (lt < dW(7)) { CAM.coser(t, 1); CAM.zapatosNinia(false); const h = CAM.manoW("der"); CAM.zapMia([h[0], h[1] - .12, h[2]], .6) }
+      else { CAM.coser(t, 1); CAM.zapatosNinia(true); CAM.zapMia(null) } CAM.mirar(CAM.zapatosNiniaW(), .8); break }
     case "morning": { dia(); mira(TIB, -4.2, 13.4, 2, 13.4, "llanto"); ELR.descalza(TIB, true); ELR.llorar(TIB, t, { manos: "cara" }); mira(ME, -3, 15, -4.2, 13.4, "sad"); break }
     case "boards": { adentro(); PZ.escalera(true); const e = PZ.escaleraW(); enAire(MAMA, e, PZ.escaleraRy); ELR.martillar(MAMA, t); PZ.martillo(MAMA, (t / .62) % 1, "L"); PZ.tablas(P(lt, .3, len)); setFace(MAMA, "determined"); break }
     case "tonight": { noche(1); PZ.cuarto(true); const c1 = PZ.camaW(1); enAire(TIB, c1, Math.PI / 2); ELR.dormido(TIB, t); setFace(TIB, "sleepy"); break }
@@ -216,18 +221,18 @@ function setScene(t) {
       if (N !== "work" && N !== "back") ME.g.visible = false; if (N === "work") { ELR.cortarCuero(PAPA, t); ELR.coser(ME, t); setFace(ME, "focused") } else { ELR.explicar(PAPA, t); setFace(PAPA, N === "trying" ? "calm" : "tuck"); setFace(ME, "shock") }
       if (N === "child") { dia(); POST.sepia = 1; ALL.forEach(c => c.g.visible = false); ponerP(V[0], .5, -134 - 1.1 * lt, Math.PI); andar(V[0], t); ELR.descalza(V[0], true); PZ.taller(false); CAM.gigantes(null) } break }
     case "again": { noche(flick); CAM.zapMia(null); break }
-    case "coming": { noche(.85); anda(.6, -40, 2.4, 0, true); chicosCalle("terrified", "terrified"); break }
-    case "place": { noche(.9); CAM.zapatosNinia(true); CAM.poner(.6, -24 + 1.5 * lt, 0); CAM.caminar(lt, 1.5); const u = P(lt, 0, len); CAM.gigantes([GIG[0] + 4 * (1 - u), GIG[1]], 0, 1); mira(ME, GIG[0] + 1.6 * (1 - u) - 1.2, GIG[1] + 3.6, 0, 40, "determined"); ELR.arrastrar(ME, t); mira(PAPA, GIG[0] + 1.6 * (1 - u) + 1.2, GIG[1] + 3.8, 0, 40, "determined"); ELR.arrastrar(PAPA, t); break }
-    case "stop": case "bend": case "slip": case "fits": { noche(.9); CAM.poner(GIG[0], GIG[1], 0); CAM.gigantes(GIG, 0, 1); CAM.zapatosNinia(true); CAM.mirar([GIG[0], 0, GIG[1] + 1], 1);
+    case "coming": { noche(.85); anda(.4, -16, 2.4, 0, true); break }
+    case "place": { noche(.9); CAM.zapatosNinia(true); CAM.poner(-.4, -8.7 + 6 * lt, 0); CAM.caminar(t, 3); const u = P(lt, 0, len); CAM.gigantes([GIG[0] + 4 * (1 - u), GIG[1]], 0, 1); mira(ME, GIG[0] + 1.6 * (1 - u) - 1.2, GIG[1] + 3.6, 0, 40, "determined"); ELR.arrastrar(ME, t); mira(PAPA, GIG[0] + 1.6 * (1 - u) + 1.2, GIG[1] + 3.8, 0, 40, "determined"); ELR.arrastrar(PAPA, t); break }
+    case "stop": case "bend": case "slip": case "fits": { noche(.9); const zs = N === "stop" ? Math.min(GIG[1], 6.3 + 7 * lt) : GIG[1]; CAM.poner(GIG[0], zs, 0); if (zs < GIG[1]) CAM.caminar(t, 3); CAM.gigantes(GIG, 0, 1); CAM.zapatosNinia(true); CAM.mirar([GIG[0], 0, GIG[1] + 1], 1);
       if (N !== "stop") CAM.agacharse(N === "bend" ? eIO(P(lt, 0, len)) : 1); if (N === "slip") { CAM.calzar("der", P(lt, 0, dW(10))); CAM.calzar("izq", P(lt, dW(10), len)) } if (N === "fits") { CAM.calzar("der", 1); CAM.calzar("izq", 1) }
       mira(ME, -3.4, 18.6, GIG[0], GIG[1], "shock"); mira(TIB, -2.4, 19.2, GIG[0], GIG[1], "scared"); ELR.descalza(TIB, true); mira(PAPA, 1.6, 19.4, GIG[0], GIG[1], "calm"); break }
-    case "rain": case "landed": { noche(1); CAM.poner(GIG[0], GIG[1], 0); CAM.gigantes(GIG, 0, 1); CAM.calzar("der", 1); CAM.calzar("izq", 1); CAM.zapatosNinia(true); const tt = t - s(I.rain); CAM.lluvia(0, tt, Math.min(1, tt / 2.4), { mia: [-2.4, 19.9] });
+    case "rain": case "landed": { noche(1); CAM.poner(GIG[0], GIG[1], 0); CAM.gigantes(GIG, 0, 1); CAM.calzar("der", 1); CAM.calzar("izq", 1); if (N === "rain") CAM.agacharse(1 - eIO(P(lt, 0, 1.6))); CAM.zapatosNinia(true); const tt = t - s(I.rain); CAM.lluvia(0, tt, Math.min(1, tt / 2.4), { mia: [-2.4, 19.9] });
       mira(ME, -4.4, 19.8, GIG[0], GIG[1], N === "rain" ? "shock" : "happy"); mira(TIB, -2.4, 19.2, -2.4, N === "rain" ? 18.4 : 26, N === "rain" ? "scared" : "happy"); ELR.descalza(TIB, true); mira(PAPA, 1.6, 19.4, GIG[0], GIG[1], "warm"); break }
-    case "walk": { noche(1); const z = GIG[1] - 1.6 * lt; CAM.poner(GIG[0], z, Math.PI); CAM.caminar(lt, 1.6); CAM.gigantes(GIG, 0, 1); CAM.puestos(true); CAM.lluvia(0, 9, 1, { mia: [-2.4, 19.9], donde: [GIG[0], GIG[1], 0] });
-      mira(ME, -3.4, 18.6, 0, -40, "warm"); mira(TIB, -2.4, 19.2, 0, -40, "happy"); mira(PAPA, 1.6, 19.4, 0, -40, "warm"); break }
+    case "walk": { noche(1); const z = GIG[1] - 1.6 * lt; CAM.poner(GIG[0], z, Math.PI); CAM.caminar(t, 1.6); CAM.gigantes(GIG, 0, 1); CAM.puestos(true); CAM.lluvia(0, 9, 1, { mia: [-2.4, 19.9], donde: [GIG[0], GIG[1], 0] });
+      mira(ME, -4.4, 19.8, 0, -40, "warm"); mira(TIB, -2.4, 19.2, 0, -40, "happy"); mira(PAPA, 1.6, 19.4, 0, -40, "warm"); break }
     case "knock": { dia(); mira(ELR.GABLE, 5.7, 14.87, 6.6, 14.87, "warm"); ELR.descalza(ELR.GABLE, true); ELR.golpearPuerta(ELR.GABLE, t); break }
     case "now": { dia(); CAM.zapMia(PZ.porcheW(), .6); break }
-    case "end": { noche(1); chicosCalle("warm", "happy"); CAM.poner(.6, -6 - 1.2 * lt, Math.PI); CAM.caminar(lt, 1.2); CAM.zapatosNinia(true); break }
+    case "end": { noche(1); chicosCalle("warm", "happy"); CAM.poner(.6, -6 - 1.2 * lt, Math.PI); CAM.caminar(t, 1.2); CAM.zapatosNinia(true); break }
   }
   lejos(t);
   if (QS.has("probaRana") && RANA_PRUEBA(t, QS)) return;   // prueba de la rana (solo con ?probaRana)
@@ -270,3 +275,15 @@ if (QS.has("frases")) window.MAPA = () => ORDEN.map((n, i) => [n, +S[i].toFixed(
 if (QS.has("camdbg")) window.MAPA = () => [12.3, 15.6, 18.6, 21.1, 24, 42.2, 48.1, 54.2, 56.8, 90.1, 94.3, 98.7].map(t => { setScene(t); return [t, cam.position.toArray().map(v => +v.toFixed(1)), (window.CAM_L || []).map(v => +(+v).toFixed(1)), +(+cam.fov).toFixed(0), CAM.G ? CAM.G.visible : null] });
 if (QS.has("camdbg2")) window.MAPA = () => { setScene(12.3); const TS = tomasV(); const r = { cab: CAM.cabezaW(), botas: CAM.botasGableW(), rod: CAM.rodillaW("izq"), mano: CAM.manoW("der"), poses: POSES ? POSES.map((P, i) => [i, TS[i].a.toFixed(1), isNaN(P.p.x) ? "NaN" : "ok", isNaN(P.f) ? "fNaN" : P.f.toFixed(0)]) : null }; return r };
 if (QS.has("taller")) window.MAPA = () => { setScene(66); return { fondo: PZ.camFondo(), z0: PZ.tallerFondoW(0), z1: PZ.tallerFondoW(1), banco: [PZ.bancoPieW(0), PZ.bancoPieW(1)], tuck: PAPA.g.position.toArray(), lado: PZ.camEscaleraLado(), vent: PZ.camVentana(), ventPie: PZ.ventanaPieW(), cuarto: PZ.camCuarto() } };
+
+// ---------- teletransportes (dueño, 30-nov-2026: «arreglá bugs, teletransportaciones»): un personaje o la criatura que salta de
+// lugar entre dos cuadros seguidos estando a la vista, o la cámara que salta sin ser un corte buscado («de»).
+if (QS.has("tele")) window.MAPA = () => { const TS = tomasV(), out = [], prev = new Map(), NOM = k => Object.keys(ELENCO_N || {}).find(n => ELENCO_N[n] === k) || "?", fr = new THREE.Frustum(), M = new THREE.Matrix4();
+  let pc = null; const enVista = v => { M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(M); return fr.containsPoint(v) };
+  for (let t = 0; t < DUR - .02; t += 1 / 30) { setScene(t); cam.updateMatrixWorld(); const L = ORDEN[lineAt(t)];
+    const cosas = ALL.filter(k => k.g.visible).map(k => [NOM(k), k.g.position.clone().add(new THREE.Vector3(0, 1, 0))]); const cb = CAM.cabezaW(); if (cb && cb[1] > 5) cosas.push(["CAMINANTE", new THREE.Vector3(...cb)]);
+    for (const [n, v] of cosas) { const a = prev.get(n); if (a && a.v.distanceTo(v) > (n === "CAMINANTE" ? 1.5 : .45) && (enVista(v) || a.vis)) out.push({ t: +t.toFixed(2), frase: L, quien: n, de: a.v.toArray().map(x => +x.toFixed(1)), a: v.toArray().map(x => +x.toFixed(1)) }); prev.set(n, { v, vis: enVista(v) }) }
+    for (const n of [...prev.keys()]) if (!cosas.some(c => c[0] === n)) prev.delete(n);
+    const c = cam.position.clone(); if (pc && pc.distanceTo(c) > 2.5) { const T = TS.find(T => Math.abs(T.a - t) < .05); if (!(T && (T.de || !T.beat))) out.push({ t: +t.toFixed(2), frase: L, quien: "CAMARA", salto: +pc.distanceTo(c).toFixed(1) }) } pc = c }
+  return out };
+if (QS.has("manodbg")) window.MAPA = () => [51.6, 52.4, 53.2, 54.2].map(t => { setScene(t); return [t, CAM.manoW("der").map(v => +v.toFixed(2)), CAM_ZAP_MIA.visible, CAM_ZAP_MIA.getWorldPosition ? CAM_ZAP_MIA.getWorldPosition(new THREE.Vector3()).toArray().map(v => +v.toFixed(2)) : null] });
