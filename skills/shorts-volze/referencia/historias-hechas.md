@@ -183,6 +183,7 @@ zapatero, guarda dos zapatos gigantes: el Caminante fue un chico que se fue desc
 queden hace cien años. Los terminan, se los dejan en el porche, le quedan, todos los zapatos cosidos llueven sobre la
 calle y vuelve a los cerros en silencio; Gable golpea su propia puerta, descalzo. Loop: «Last night, Mia left hers too.
 And something tall is wearing them.» 42 frases, 531 palabras, 112 s, 256 palabras por minuto, ≈ 57 planos.
+Subido público a RobloxStories (29-nov-2026): https://youtube.com/shorts/jdBJAlSo7T0 — **medir a las 48 h** (es el primero largo después de «Romper el techo»: comparar su promedio visto con los cortos).
 Construido con tres agentes (criatura `_caminante.js`, pueblo de noche + porche + cuarto + escalera + taller + escalera
 de Gable `_brindle.js`, elenco con Tuck y Gable). Lecciones:
 - En PowerShell con cultura en español los decimales salen con coma: al armar listas de tiempos para `hoja` usar
