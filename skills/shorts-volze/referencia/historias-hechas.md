@@ -173,3 +173,26 @@ Construido con tres agentes (rana + cueva, pueblo gris/rojo, elenco) sobre copia
   3. Si lo que se nombra es un recuerdo (el granero que se llevó la lengua), **mostrarlo** (sepia fuerte, `POST.sepia = 1`).
   4. Plano a dos: los dos personajes del mismo lado de la mesa / de la puerta y la cámara del lado de la calle; nunca
      filmar a alguien que mira hacia una pared.
+
+## «Never Leave Your Shoes Outside | Roblox Story» (terror de noche, LARGO pedido por el dueño, 29-nov-2026), en `videos/zapatos/`
+Brindlemoor (Hollowmere de noche con faroles cálidos): nadie deja los zapatos afuera porque a medianoche baja de los
+cerros el Shoe Walker (≈ 22 m, piernas finísimas cubiertas de ≈ 2.100 zapatos cosidos, cara casi sin rasgos y triste);
+cose los zapatos en sus piernas y a la noche siguiente vuelve con ellos puestos hasta tu cama. Recuerdo (sepia): las
+botas de Mr. Gable. Mia patea sus zapatitos azules en el porche; la mano larga y blanca se los lleva. El abuelo Tuck, el
+zapatero, guarda dos zapatos gigantes: el Caminante fue un chico que se fue descalzo a los cerros y busca zapatos que le
+queden hace cien años. Los terminan, se los dejan en el porche, le quedan, todos los zapatos cosidos llueven sobre la
+calle y vuelve a los cerros en silencio; Gable golpea su propia puerta, descalzo. Loop: «Last night, Mia left hers too.
+And something tall is wearing them.» 42 frases, 531 palabras, 112 s, 256 palabras por minuto, ≈ 57 planos.
+Construido con tres agentes (criatura `_caminante.js`, pueblo de noche + porche + cuarto + escalera + taller + escalera
+de Gable `_brindle.js`, elenco con Tuck y Gable). Lecciones:
+- En PowerShell con cultura en español los decimales salen con coma: al armar listas de tiempos para `hoja` usar
+  `InvariantCulture` (la hoja salía con cuadros equivocados).
+- Un FOV pasado como función en un plano fijo (`f0: () => …`) da NaN y la pasada siguiente arrastra el NaN a todos los
+  planos de después: pantallas azules vacías. Los getters con lado (`rodillaW("izq")`) también: `CW(f, lado, offset)`.
+- Un plano que arranca en una palabra del medio deja ver el lugar anterior ya vacío: al cambiar de lugar, el plano
+  nuevo arranca en la palabra 0.
+- Interiores con la luz de día salen blancos: `setEnv("interior")`; recuerdos de noche casi no se ven en sepia: ponerlos
+  de día (`amanecer`) con `POST.sepia = 1`.
+- Personajes que miran hacia una pared obligan a la cámara a meterse en la pared: girarlos hacia donde está la cámara.
+- El revisor encontró en la primera vuelta 5 problemas altos (ventana sin piernas, taller con un solo plano y Tuck sin
+  cara, Mia sin zapatos en «landed», Gable de espaldas, cuarto vacío): corregidos con la segunda tabla de planos.

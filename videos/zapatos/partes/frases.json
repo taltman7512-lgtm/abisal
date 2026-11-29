@@ -1,0 +1,212 @@
+[
+ {
+  "n": "open",
+  "t": "Something tall is wearing my sister's shoes. And it's walking toward our door.",
+  "gap": 0.1
+ },
+ {
+  "n": "rule",
+  "t": "In Brindlemoor, you never leave your shoes outside. Not on the porch. Not on the step. Not for one night.",
+  "gap": 0.1
+ },
+ {
+  "n": "comes",
+  "t": "Because at midnight, the Shoe Walker comes down from the hills.",
+  "gap": 0.1
+ },
+ {
+  "n": "look",
+  "t": "It's as tall as the church. Its legs are thin as broom handles. And they're covered in shoes. Hundreds of them.",
+  "gap": 0.1
+ },
+ {
+  "n": "sews",
+  "t": "It takes every shoe left outside, and sews it onto its legs.",
+  "gap": 0.1
+ },
+ {
+  "n": "bed",
+  "t": "Then, the next night, it walks back. In your shoes. Right up to your bed.",
+  "gap": 0.1
+ },
+ {
+  "n": "gable",
+  "t": "Old Mr. Gable left his boots out once. To dry them.",
+  "gap": 0.1
+ },
+ {
+  "n": "stairs",
+  "t": "Two nights later, we heard heavy boots on his stairs. Mr. Gable never came down again.",
+  "gap": 0.1
+ },
+ {
+  "n": "pillow",
+  "t": "So every kid in town sleeps with their shoes under the pillow. Mine smell terrible. It's worth it.",
+  "gap": 0.1
+ },
+ {
+  "n": "tuck",
+  "t": "Grandpa Tuck is the town cobbler. He makes shoes all day.",
+  "gap": 0.1
+ },
+ {
+  "n": "big",
+  "t": "Nobody knows who the big ones are for. He keeps them in the back.",
+  "gap": 0.1
+ },
+ {
+  "n": "mia",
+  "t": "My sister Mia is six. She hates shoes. She kicks them off everywhere.",
+  "gap": 0.1
+ },
+ {
+  "n": "porch",
+  "t": "Last night, she kicked them off on the porch. Little blue shoes, with yellow laces.",
+  "gap": 0.1
+ },
+ {
+  "n": "nobody",
+  "t": "Nobody noticed. Not Mom. Not me.",
+  "gap": 0.1
+ },
+ {
+  "n": "midnight",
+  "t": "At midnight, the street lamps flickered. Every dog in town went quiet.",
+  "gap": 0.1
+ },
+ {
+  "n": "clack",
+  "t": "Then we heard it. Clack. Clack. Clack. Hundreds of shoes, walking.",
+  "gap": 0.1
+ },
+ {
+  "n": "window",
+  "t": "I looked out the window. Its legs went past the glass, higher than our roof.",
+  "gap": 0.1
+ },
+ {
+  "n": "hand",
+  "t": "A long white hand came down onto our porch, and picked up Mia's shoes.",
+  "gap": 0.1
+ },
+ {
+  "n": "sewn",
+  "t": "I watched it sew them on. Right next to a pair of old boots. Mr. Gable's boots.",
+  "gap": 0.1
+ },
+ {
+  "n": "morning",
+  "t": "In the morning, Mia was crying. Her shoes were gone.",
+  "gap": 0.1
+ },
+ {
+  "n": "boards",
+  "t": "Mom didn't cry. She just started nailing boards over the stairs.",
+  "gap": 0.1
+ },
+ {
+  "n": "tonight",
+  "t": "Tonight, it would come back. In Mia's shoes. To Mia's bed.",
+  "gap": 0.1
+ },
+ {
+  "n": "run",
+  "t": "So I ran to Grandpa Tuck's shop.",
+  "gap": 0.1
+ },
+ {
+  "n": "back",
+  "t": "In the back room, there were two giant shoes. Each one as long as a canoe. Almost finished.",
+  "gap": 0.1
+ },
+ {
+  "n": "trying",
+  "t": "Grandpa Tuck didn't look surprised. He said, it isn't stealing shoes. It's trying them on.",
+  "gap": 0.1
+ },
+ {
+  "n": "child",
+  "t": "It was a kid once, like you. It walked into the hills barefoot, and never came home.",
+  "gap": 0.1
+ },
+ {
+  "n": "fit",
+  "t": "It's been looking for shoes that fit. For a hundred years.",
+  "gap": 0.1
+ },
+ {
+  "n": "finish",
+  "t": "I never finished these. Help me.",
+  "gap": 0.1
+ },
+ {
+  "n": "work",
+  "t": "We worked all day. Grandpa cut. I stitched. My fingers bled.",
+  "gap": 0.1
+ },
+ {
+  "n": "again",
+  "t": "At midnight, the lamps flickered again.",
+  "gap": 0.1
+ },
+ {
+  "n": "coming",
+  "t": "Clack. Clack. Clack. It was coming up our street. In Mia's tiny shoes.",
+  "gap": 0.1
+ },
+ {
+  "n": "place",
+  "t": "We dragged the giant shoes onto our porch. Right in front of the door.",
+  "gap": 0.1
+ },
+ {
+  "n": "stop",
+  "t": "It stopped. It looked down at them for a long time.",
+  "gap": 0.1
+ },
+ {
+  "n": "bend",
+  "t": "Then it bent down. Slowly. Like an old man.",
+  "gap": 0.1
+ },
+ {
+  "n": "slip",
+  "t": "It slipped one long white foot into the first shoe. Then the second.",
+  "gap": 0.1
+ },
+ {
+  "n": "fits",
+  "t": "They fit.",
+  "gap": 0.1
+ },
+ {
+  "n": "rain",
+  "t": "Every shoe on its legs fell off. Hundreds of them, raining onto the street.",
+  "gap": 0.1
+ },
+ {
+  "n": "landed",
+  "t": "Mia's little blue shoes landed right at her feet.",
+  "gap": 0.1
+ },
+ {
+  "n": "walk",
+  "t": "Then it turned around, and walked back into the hills. Quietly, for the first time.",
+  "gap": 0.1
+ },
+ {
+  "n": "knock",
+  "t": "In the morning, Mr. Gable knocked on his own front door. Barefoot.",
+  "gap": 0.1
+ },
+ {
+  "n": "now",
+  "t": "Now, every kid in Brindlemoor leaves one pair of shoes on the porch. Just in case it outgrows them.",
+  "gap": 0.1
+ },
+ {
+  "n": "end",
+  "t": "Last night, Mia left hers too. And something tall is wearing them.",
+  "gap": 0.1
+ }
+]
